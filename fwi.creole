@@ -1,4 +1,4 @@
-= fwi.R - Computation of the Canadian Fire Weather Index
+Computation of the Canadian Fire Weather Index
 == Description
 Computes the Canadian Fire Weather Index System with (optionally) all its components, including the Daily Severity Rating.
 
@@ -7,36 +7,23 @@ Computes the Canadian Fire Weather Index System with (optionally) all its compon
 fwi(date, Tm, H, r, W, return.all = FALSE)
 }}}
 
-== arguments
+== Arguments
 * {{{date}}} A vector of dates. See details. 
+* {{{Tm}}} A numeric vector of temperature records (in degree C)
+* {{{H}}} A numeric vector of relative humidity records (in \%)
+* {{{r}}} A numeric vector of precipitation records (in mm)
+* {{{W}}} A numeric vector of wind speed records (in km/h)
+* {{{return.all}}} Logical. Should all FWI system components be returned?. If {{{TRUE}}}, a complete dataframe is returned with all FWI components. Default to {{{FALSE}}}, and in this case only FWI is returned.
 
+== Details
 
-}
-  \item{Tm}{
-A numeric vector of temperature records (in degree C)
-}
-  \item{H}{
-A numeric vector of relative humidity records (in \%)
-}
-  \item{r}{
-A numeric vector of precipitation records (in mm)
-}
-  \item{W}{
-A numeric vector of wind speed records (in km/h)
-}
-  \item{return.all}{
-Logical. Should all FWI system components be returned?. If \code{TRUE}, a complete dataframe is returned with all FWI components. Default to \code{FALSE}, and in this case only FWI is returned.
-}
-}
-\details{
-
-The argument \code{date} may include a wide variety of objects coercible to the \code{POSIXlt} class, which is internally used by the function in order to extract the month component. This includes objects of the other class \code{POSIXct} and of classes \code{Date}, \code{date} (from package \code{date}), \code{chron} and \code{dates} (from package \code{chron)}. It is also possible to give unambiguous character strings of the formats "2001-02-03" and "2001/02/03", optionally followed by white space and a time in the format "14:52" or "14:52:03", although subdaily information is ignored by the function. Further details in the help page of \code{as.POSIXlt}.
+The argument {{{date}}} may include a wide variety of objects coercible to the {{{POSIXlt}}} class, which is internally used by the function in order to extract the month component. This includes objects of the other class {{{POSIXct}}} and of classes {{{Date}}}, {{{date}}} (from package {{{date}}}), {{{chron}}} and {{{dates}}} (from package {{{chron}}}. It is also possible to give unambiguous character strings of the formats "2001-02-03" and "2001/02/03", optionally followed by white space and a time in the format "14:52" or "14:52:03", although sub-daily information is ignored by the function. Further details in the help page of {{{as.POSIXlt}}}.
 
 Some climate products (e.g. reanalysis data, see Bedia \emph{et al.} 2012) may provide negative rainfall values, relative humidity above 100\% and so on... To avoid errors, the function automatically searches and corrects out-of-range values, giving a warning.
 
 The function will not compute days with missing values for any of the input variables, and will jump to the next day with all complete records.
-}
-\value{
+
+== Value
 If \code{return.all = FALSE}, a numeric vector with FWI values. If argument \code{return.all} is set to \code{TRUE}, a dataframe is returned, each column corresponding to each component: 
 \item{FFMC }{Fine fuel moisture code}
 \item{DMC }{Duff moisture code}

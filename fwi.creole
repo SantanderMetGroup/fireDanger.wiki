@@ -24,34 +24,32 @@ Some climate products (e.g. reanalysis data, see Bedia \emph{et al.} 2012) may p
 The function will not compute days with missing values for any of the input variables, and will jump to the next day with all complete records.
 
 == Value
-If \code{return.all = FALSE}, a numeric vector with FWI values. If argument \code{return.all} is set to \code{TRUE}, a dataframe is returned, each column corresponding to each component: 
-\item{FFMC }{Fine fuel moisture code}
-\item{DMC }{Duff moisture code}
-\item{DC }{Drought code}
-\item{ISI }{Initial spread index}
-\item{BUI }{Buildup index }
-\item{FWI }{Fire weather index}
-\item{DSR }{Daily severity rating}
-}
-\references{
-J. Bedia, S. Herrera, J.M. Gutierrez, G. Zavala, I. R. Urbieta and J.M. Moreno (2012). Sensitivity of Fire Weather Index to different reanalysis products in the Iberian Peninsula. \emph{Nat. Hazards Earth Syst. Sci.}, 12, 699-708. URL: \url{http://www.nat-hazards-earth-syst-sci.net/12/699/2012/nhess-12-699-2012.html}
+If {{{return.all = FALSE}}}, a numeric vector with FWI values. If argument {{{return.all}}} is set to {{{TRUE}}}, a dataframe is returned, each column corresponding to each component: 
+* {{{FFMC}}} Fine fuel moisture code
+* {{{DMC}}} Duff moisture code
+* {{{DC}}} Drought code
+* {{{ISI}}} Initial spread index
+* {{{BUI}}} Buildup index 
+* {{{FWI}}} Fire weather index
+* {{{DSR}}} Daily severity rating
 
-S. Herrera, J. Bedia, J. M. Gutierrez, J. Fernandez and J. M. Moreno (2013). On the projection of future fire danger conditions with various instantaneous/mean-daily data sources. \emph{Climatic Change}, 118, 827-840. DOI: \url{http://dx.doi.org/10.1007/s10584-012-0667-2}
+== References
 
-Lawson, B. and Armitage, O. (2008). Weather guide for the Canadian Forest Fire Danger Rating System. Canadian Forestry Service Tech. Rep. Edmonton, Canada. 
+* J. Bedia, S. Herrera, J.M. Gutierrez, G. Zavala, I. R. Urbieta and J.M. Moreno (2012). Sensitivity of Fire Weather Index to different reanalysis products in the Iberian Peninsula. //Nat. Hazards Earth Syst. Sci.//, 12, 699-708. http://www.nat-hazards-earth-syst-sci.net/12/699/2012/nhess-12-699-2012.html
 
-van Wagner, C.E. and T.L. Pickett (1985). Equations and FORTRAN program for the Canadian Forest Fire Weather Index system. Canadian Forestry Service Tech. Rep. 33. Ottawa, Canada.
-}
-\author{
-J. Bedia
-}
-\note{
+* S. Herrera, J. Bedia, J. M. Gutierrez, J. Fernandez and J. M. Moreno (2013). On the projection of future fire danger conditions with various instantaneous/mean-daily data sources. //Clim. Change//, 118, 827-840. http://dx.doi.org/10.1007/s10584-012-0667-2
 
-It is important to note the importance of using instantaneous records at noon to compute the FWI (apart from the last 24h accumulated precipitation values), as defined in the data gathering protocols (see, e.g. Lawson et al., 2008), as FWI is intended to reflect the danger conditions at the moment of the day when the risk is generally the highest. With this regard, the use of daily mean values leads to an underestimation of FWI magnitude eventually yielding erroneous results for percentiles and frequencies over thresholds, a topic addressed in detail by Herrera \emph{et al.} (2013).
+* Lawson, B. and Armitage, O. (2008). Weather guide for the Canadian Forest Fire Danger Rating System. Canadian Forestry Service Tech. Rep. Edmonton, Canada. 
 
-}
+* van Wagner, C.E. and T.L. Pickett (1985). Equations and FORTRAN program for the Canadian Forest Fire Weather Index system. Canadian Forestry Service Tech. Rep. 33. Ottawa, Canada.
 
-\examples{
+== Note
+
+It is important to note the importance of using instantaneous records at noon to compute the FWI (apart from the last 24h accumulated precipitation values), as defined in the data gathering protocols (see, e.g. Lawson et al., 2008), as FWI is intended to reflect the danger conditions at the moment of the day when the risk is generally the highest. With this regard, the use of daily mean values leads to an underestimation of FWI magnitude eventually yielding erroneous results for percentiles and frequencies over thresholds, a topic addressed in detail by Herrera //et al.// (2013).
+
+
+== Examples
+{{{
 data(fwiSpain)
 
 # FWI series at different Spanish locations
@@ -74,4 +72,4 @@ for (i in 1:ncol(fwi.components)) {
       plot(x$fecha, fwi.components[ ,i], ty = 'l', ylab = names(fwi.components)[i])
 }
 # End
-}
+}}}

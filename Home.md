@@ -12,4 +12,4 @@ In this repository you will find some R functions for the calculation of several
 There are also two example datasets for testing the functions and running the examples:
 
 * Daily time series of Tmax, Tmin and Precipitation (1945-2012)
-* Data of temperature, relative humidity, precipitation and wind velocity from 7 locations in Spain, corresponding to both weather station observations and reanalysis data
+* [Data of temperature, relative humidity, precipitation and wind velocity from 7 locations in Spain, corresponding to both weather station observations and reanalysis data] (https://github.com/jbedia/fireDanger/wiki/fwiSpain)

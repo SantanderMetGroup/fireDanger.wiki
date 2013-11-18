@@ -8,7 +8,7 @@ In this repository you will find some R functions for the calculation of several
 
 * [Canadian Fire Weather Index System] (https://github.com/jbedia/fireDanger/wiki/fwi)
 * [Nesterov Index] (https://github.com/jbedia/fireDanger/wiki/nesterovIndex)
-* Keetch-Byram Drought Index
+* [Keetch-Byram Drought Index] (https://github.com/jbedia/fireDanger/wiki/kbdi)
 * Angstron Index
 * Hargreaves - Samani potential evapotranspiration
 * Fuel Moisture Index

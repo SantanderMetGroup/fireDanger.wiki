@@ -12,7 +12,8 @@ A list of two elements, containing data of the NCEP/NCAR reanalysis and observat
 * {{{H}}} A numeric vector of relative hunidity records, in degree \%
 * {{{P}}} A numeric vector of precipitation records, in mm, see details
 * {{{W}}} A numeric vector of wind speed records, in km/h
-* {{{FWI}}} A numeric vector with the Fire Weather Index series (dimensionless, see [fwi]())
+* {{{FWI}}} A numeric vector with the Fire Weather Index series (dimensionless, see 
+[[https://github.com/jbedia/fireDanger/wiki/fwi|fwi]]
 
 == Details
 

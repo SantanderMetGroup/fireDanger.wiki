@@ -1,5 +1,3 @@
-[logo_prueba](https://github.com/jbedia/fireDanger/blob/master/wiki/fiRe_logo.png)
-
 # Introduction
 
 Welcome to the fireDanger wiki 

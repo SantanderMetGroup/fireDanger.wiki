@@ -76,7 +76,7 @@ str(obs)
 
 ### Seasonal Forecast Hindcast
 
-Loading and computing seasonal forecast data is usually a slow process, thus, it is recommendable to use a land-sea mask to reduce the amount of data for processing. 
+Loading and computing seasonal forecast data is usually a slow process, thus, it is recommendable to use a land mask to reduce the amount of data for processing. 
 
 ```r
 mask <- get(load("/home/maialen/WORK/LOCAL/CONTRATA/data/cfs_mask.rda"))

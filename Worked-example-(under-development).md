@@ -1,0 +1,206 @@
+
+This is a worked example that reproduces the steps followed in Bedia et al, 2016 throug the use of package `fireDanger`, that contains the functionalities for loading and computing the FWI. Packages `downscaleR` and `easyVerification` have also been used for data manipulation, bias correcting and verificating forecast data. 
+
+
+The User Data Gateway (UDG) is the one stop shop for climate data access maintained by the Santander MetGroup. The UDG builds on the [THREDDS Access Portal (UDG-TAP)](http://meteo.unican.es/udg-tap/home) which is the entry point for authentication and data access ([information for registration](https://meteo.unican.es/trac/wiki/udg/registration)). Authorization is organized in thematic groups, according to the data policies of different projects and international initiatives. There is also public data available that is open for everyone, for instance, the NCEP/NCAR Reanalysis 1 data, that is used in this worked example. After registration, a username and pasword is provided to [sign in](http://meteo.unican.es/udg-tap/signin?referrer=http://meteo.unican.es/udg-tap/user/datasets). 
+
+When loading data from the UDG, the ncml file is also accessed remotely, but with an additional previous step to sign in, for which function loginUDG is used: 
+
+```r
+loginUDG(username = "myuser", password = "mypassword")
+```
+
+##Loading data
+
+```r
+season <- 5:9
+leadMonth <- 0
+dictionary <- TRUE
+years <- 1983:2009
+latLim <- c(30, 45)
+lonLim <- c(10, 30)
+```
+
+In this case, we are calcultaing seasonal FWI for a period of years. Function `fwiWorld` loads daily data for the entire period but computes the FWI for each year separately. 
+
+
+###Observations
+
+```r
+obs <- fwiWorld(dataset = "WFDEI",
+               dictionary = dictionary, 
+               years = years,
+               season = season, 
+               lonLim = lonLim,
+               latLim = latLim,
+               return.all = FALSE, 
+               init.pars = c(85, 6, 15),
+               parallel = FALSE,
+               max.ncores = 16,
+               ncores = NULL)
+
+```
+
+```r
+str(obs)
+
+## List of 4
+##  $ Variable:List of 2
+##   ..$ varName: chr "fwi"
+##   ..$ level  : NULL
+##   ..- attr(*, "use_dictionary")= logi FALSE
+##   ..- attr(*, "description")= chr "Fire Weather Index"
+##   ..- attr(*, "units")= chr "none"
+##   ..- attr(*, "longname")= chr "Fire Weather Index"
+##   ..- attr(*, "daily_agg_cellfun")= chr "none"
+##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
+##   ..- attr(*, "verification_time")= chr "DD"
+##  $ Data    : num [1:3294, 1:31, 1:41] 80.6 81.7 82.3 68.1 54 ...
+##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
+##  $ xyCoords:List of 2
+##  ..$ x: num [1:41] 10.2 10.8 11.2 11.8 12.2 ...
+##   ..$ y: num [1:31] 30.2 30.8 31.2 31.8 32.2 ...
+##   ..- attr(*, "projection")= chr "+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs +towgs84=0,0,0"
+##  $ Dates   :List of 2
+##   ..$ start: chr [1:3294] "1983-06-01 12:00:00 GMT" "1983-06-02 12:00:00 GMT" "1983-06-03 12:00:00 GMT" 
+## "1983-06-04 12:00:00 GMT" ...
+##   ..$ end  : chr [1:3294] "1983-06-01 12:00:00 GMT" "1983-06-02 12:00:00 GMT" "1983-06-03 12:00:00 GMT" 
+## "1983-06-04 12:00:00 GMT" ...
+##  - attr(*, "dataset")= chr "WFDEI"
+##  - attr(*, "source")= chr "ECOMS User Data Gateway"
+##  - attr(*, "URL")= chr "<http://meteo.unican.es/trac/wiki/udg/ecoms>"
+```
+
+### Seasonal hindcast
+
+Loading and computing seasonal forecast data is usually a slow process, thus, it is recommendable to use a land-sea mask to reduce the amount of data for processing. 
+
+```r
+mask <- get(load("/home/maialen/WORK/LOCAL/CONTRATA/data/cfs_mask.rda"))
+
+hindcast <- fwiWorld(dataset = "CFSv2_seasonal",
+               dictionary = TRUE, 
+               years = years,
+               season = season, 
+               lonLim = lonLim,
+               latLim = latLim,
+               leadMonth = leadMonth,
+               mask = mask,
+               return.all = FALSE, 
+               init.pars = c(85, 6, 15),
+               parallel = FALSE,
+               max.ncores = 16,
+               ncores = NULL)
+```
+
+## Bias Correction
+
+Function `biasCorrection` in package `downscaleR`...
+
+```r
+library(downscaleR)
+```
+
+### Empirical quantile mapping approach:
+
+```r
+hindcast_bc <- biasCorrection(y = obs, x = hindcast, newdata = hindcast, method = "eqm")
+```
+
+```r
+quickDiagnostics(obs, hindcast, hindcast_bc)
+```
+
+
+## Calculating FWI climatologies
+
+
+### fwimean
+
+```r
+fwimean_obs <- aggregateGrid(obs, aggr.y = list(FUN = mean, na.rm = TRUE))
+str(fwimean_obs)
+
+## List of 4
+##  $ Variable:List of 2
+##   ..$ varName: chr "fwi"
+##   ..$ level  : NULL
+##   ..- attr(*, "use_dictionary")= logi FALSE
+##   ..- attr(*, "description")= chr "Fire Weather Index"
+##   ..- attr(*, "units")= chr "none"
+##   ..- attr(*, "longname")= chr "Fire Weather Index"
+##   ..- attr(*, "daily_agg_cellfun")= chr "none"
+##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
+##   ..- attr(*, "verification_time")= chr "DD"
+##   ..- attr(*, "annual_agg_cellfun")=function (x, ...)  
+##  $ Data    : num [1:27, 1:31, 1:41] 63.9 65.3 64.2 64 69.4 ...
+##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
+##  $ xyCoords:List of 2
+##   ..$ x: num [1:41] 10.2 10.8 11.2 11.8 12.2 ...
+##   ..$ y: num [1:31] 30.2 30.8 31.2 31.8 32.2 ...
+##   ..- attr(*, "projection")= chr "+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs +towgs84=0,0,0"
+##  $ Dates   :List of 2
+##   ..$ start: chr [1:27(1d)] "1983-06-01 12:00:00 GMT" "1984-06-01 12:00:00 GMT" "1985-06-01 12:00:00 GMT" 
+## "1986-06-01 12:00:00 GMT" ...
+##   ..$ end  : chr [1:27(1d)] "1983-09-30 12:00:00 GMT" "1984-09-30 12:00:00 GMT" "1985-09-30 12:00:00 GMT" 
+## "1986-09-30 12:00:00 GMT" ...
+##   ..- attr(*, "season")= num [1:4] 6 7 8 9
+##  - attr(*, "dataset")= chr "WFDEI"
+##  - attr(*, "source")= chr "ECOMS User Data Gateway"
+##  - attr(*, "URL")= chr "<http://meteo.unican.es/trac/wiki/udg/ecoms>"
+```
+
+```r
+plotClimatology(climatology(fwimean_obs), backdrop.theme = "coastline")
+```
+
+The same procedure is applied to the hindcast:
+
+```r
+fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRUE))
+```
+
+```r
+plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline")
+```
+
+Other common climatologies applied to FWI data are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):
+
+### fwi90
+
+```r
+fwi90_obs <- aggregateGrid(obs, aggr.y = list(FUN = quantile, probs = .9, na.rm = T))
+```
+
+### fwi30
+
+```r
+fwi30_obs <- aggregateGrid(obs, aggr.y = list(FUN = function(x) sum(x > 30)/length(x)))
+```
+
+In this example we will use only the fwimean climatology.
+
+## Forecast verification
+
+To compute different scores that give a measure of the skill of the forecast data we use function `veriApply` from package `easyVerification`. In this example we will use the ROCSS.
+
+### ROC Skill Score
+
+```r
+veriApply("EnsRocss",
+          ....)
+cat1 <- easyVeri2grid(...)
+
+```
+
+Function `fwiSkill` in fireDanger does the above procedure in a single step:
+
+```r
+fwimean_skill <- fwiSkill(obs = fwimean_obs, 
+                     fcst = fwimean_hind, 
+                     verifun = "EnsRocss",
+                     prob = c(1/3, 2/3))
+plotFwiSkill(fwimean_skill)
+```
+
+

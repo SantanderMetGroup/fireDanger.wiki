@@ -98,7 +98,7 @@ hindcast <- fwiWorld(dataset = "CFSv2_seasonal",
 
 ## Bias Correction
 
-Function `biasCorrection` in package `downscaleR`...
+In the downscaleR R-package, the user can find the standard bias correction techniques used in the literature (scaling factors and quantile mapping) as well as other recently published extensions of these techniques (e.g. the multi-variable bias-correction ISI-MIP method, Hempel et al. 2013). The bias correction methods implemented in downscaleR are included in the functions `biasCorrection` and  `isimip`. For more information, visit the [wiki of downscaleR](https://github.com/SantanderMetGroup/downscaleR/wiki).
 
 ```r
 library(downscaleR)

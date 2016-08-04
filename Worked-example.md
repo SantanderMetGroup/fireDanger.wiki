@@ -10,7 +10,7 @@ When loading data from the UDG, the ncml file is also accessed remotely, but wit
 loginUDG(username = "myuser", password = "mypassword")
 ```
 
-#Loading data
+##Loading data
 
 ```r
 season <- 5:9

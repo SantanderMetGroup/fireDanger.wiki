@@ -154,6 +154,9 @@ str(fwimean_obs)
 plotClimatology(climatology(fwimean_obs), backdrop.theme = "coastline")
 ```
 
+![Image](http://meteo.unican.es/work/fireDangeR/wiki/figs/fwimean_obs.png?raw=true)
+
+
 The same procedure is applied to the hindcast:
 
 ```r

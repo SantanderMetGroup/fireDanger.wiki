@@ -71,7 +71,7 @@ str(obs)
 ##  - attr(*, "URL")= chr "<http://meteo.unican.es/trac/wiki/udg/ecoms>"
 ```
 
-### Seasonal hindcast
+### Hindcast of the Seasonal Forecast
 
 Loading and computing seasonal forecast data is usually a slow process, thus, it is recommendable to use a land-sea mask to reduce the amount of data for processing. 
 

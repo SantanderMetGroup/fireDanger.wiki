@@ -1,5 +1,5 @@
 
-This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of package `fireDanger`, that contains the functionalities for loading seasonal forecast data and computing the Fire Weather Index (FWI). Packages `downscaleR` and `easyVerification` have also been used for data manipulation, bias correction and verification. 
+This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of R-package `fireDanger`, that contains the functionalities for loading seasonal forecast data and computing the Fire Weather Index (FWI). Packages `downscaleR` and `easyVerification` have also been used for data manipulation, bias correction and verification. 
 
 Package `fireDanger` depends on package loadeR.ECOMS for data loading. loadeR.ECOMS ...
 
@@ -98,7 +98,7 @@ hindcast <- fwiWorld(dataset = "CFSv2_seasonal",
 
 ## Bias Correction
 
-In the downscaleR R-package, the user can find the standard bias correction techniques used in the literature (scaling factors and quantile mapping) as well as other recently published extensions of these techniques (e.g. the multi-variable bias-correction ISI-MIP method, Hempel et al. 2013). The bias correction methods implemented in downscaleR are included in the functions `biasCorrection` and  `isimip`. For more information, visit the [wiki of downscaleR](https://github.com/SantanderMetGroup/downscaleR/wiki).
+In the `downscaleR` package, the user can find the standard bias correction techniques used in the literature (scaling factors and quantile mapping) as well as other recently published extensions of these techniques (e.g. the multi-variable bias-correction ISI-MIP method, Hempel et al. 2013). The bias correction methods implemented in `downscaleR` are included in the functions `biasCorrection` and  `isimip`. For more information, visit the [wiki of downscaleR](https://github.com/SantanderMetGroup/downscaleR/wiki).
 
 ```r
 library(downscaleR)

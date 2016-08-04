@@ -191,7 +191,7 @@ In this example we will use only the fwimean climatology.
 
 ## Forecast verification
 
-To compute different scores that give a measure of the skill of the forecast data we use function `veriApply` from package `easyVerification`. In this example we will use the ROCSS.
+To compute different scores that give a measure of the skill of the forecast we use function `veriApply` from package `easyVerification`. In this example we will use the ROCSS.
 
 ### ROC Skill Score
 

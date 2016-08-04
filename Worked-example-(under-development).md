@@ -13,6 +13,8 @@ loginUDG(username = "myuser", password = "mypassword")
 
 ##Loading data
 
+For more information on data formats and loading, visit the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki).
+
 ```r
 season <- 5:9
 leadMonth <- 0
@@ -115,8 +117,11 @@ quickDiagnostics(obs, hindcast, hindcast_bc)
 
 ## Calculating FWI climatologies
 
+Climatologies are easily calculated by means of function `aggregateGrid` (package `downscaleR`). Here, data is annually aggregated by the desired aggregation function.
 
 ### fwimean
+
+fwimean is the seasonal mean value. 
 
 ```r
 fwimean_obs <- aggregateGrid(obs, aggr.y = list(FUN = mean, na.rm = TRUE))

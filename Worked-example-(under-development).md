@@ -24,7 +24,7 @@ latLim <- c(30, 45)
 lonLim <- c(10, 30)
 ```
 
-In this case, we are calculating seasonal FWI for a smaller part of the study domain considered in Bedia et al, 2016. Function `fwiWorld` loads daily data for the entire period (years <- 1983:2009) but computes the FWI for each year separately. 
+In this case, we are calculating seasonal FWI for a smaller domain of the study area considered in Bedia et al, 2016. Function `fwiWorld` loads daily data for the entire period (years <- 1983:2009) but computes the FWI for each year separately. 
 
 
 ###Observations

@@ -1,5 +1,5 @@
 
-This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of package `fireDanger`, that contains the functionalities for loading seasonal forecast data and computing the Fire Weather Index (FWI). Packages `downscaleR` and `easyVerification` have also been used for data manipulation, bias correcting and verificating forecast data. 
+This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of package `fireDanger`, that contains the functionalities for loading seasonal forecast data and computing the Fire Weather Index (FWI). Packages `downscaleR` and `easyVerification` have also been used for data manipulation, bias correction and verification. 
 
 Package `fireDanger` depends on package loadeR.ECOMS for data loading. loadeR.ECOMS ...
 

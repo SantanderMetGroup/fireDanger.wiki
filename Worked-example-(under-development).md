@@ -173,7 +173,7 @@ fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRU
 plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline")
 ```
 
-Other common climatologies applied to FWI data are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):
+Other common FWI climatologies are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):
 
 ### fwi90
 

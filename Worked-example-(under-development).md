@@ -187,7 +187,7 @@ fwi90_obs <- aggregateGrid(obs, aggr.y = list(FUN = quantile, probs = .9, na.rm 
 fwi30_obs <- aggregateGrid(obs, aggr.y = list(FUN = function(x) sum(x > 30)/length(x)))
 ```
 
-In this example we will use only the fwimean climatology.
+In the following we will use only the fwimean climatology.
 
 ## Forecast verification
 

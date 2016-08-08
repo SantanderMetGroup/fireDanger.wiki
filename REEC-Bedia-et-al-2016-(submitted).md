@@ -204,7 +204,7 @@ cat1 <- easyVeri2grid(...)
 
 ```
 
-Function `fwiSkill` in `fireDanger` does the above procedure in a single step:
+Function `fwiSkill` in `fireDanger` does the procedure above in a single step:
 
 ```r
 fwimean_skill <- fwiSkill(obs = fwimean_obs, 

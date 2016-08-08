@@ -201,13 +201,28 @@ To compute different scores that give a measure of the skill of the forecast we 
 ### ROC Skill Score
 
 ```r
-veriApply("EnsRocss",
-          ....)
-cat1 <- easyVeri2grid(...)
+skill <- veriApply("EnsRocss",
+                       fcst = fwimean_hind$Data,
+                       obs = obs$Data,
+                       prob = c(1/3,2/3),
+                       ensdim = 1,
+                       tdim = 2,
+                       parallel = FALSE,
+                       na.rm = T)
+
+cat1 <- easyVeri2grid(easyVeri.mat = rpss.corr$cat1,
+                              obs.grid = obs,
+                              verifun = "EnsRocss")
+cat2 <- easyVeri2grid(easyVeri.mat = rpss.corr$cat2,
+                              obs.grid = obs,
+                              verifun = "EnsRocss")
+cat3 <- easyVeri2grid(easyVeri.mat = rpss.corr$cat3,
+                              obs.grid = obs,
+                              verifun = "EnsRocss")
 
 ```
 
-Function `fwiSkill` in `fireDanger` does the procedure above in a single step:
+Function `fwiSkill` in `fireDanger` does the procedure above in a single step and stores each tercile in the same object:
 
 ```r
 fwimean_skill <- fwiSkill(obs = fwimean_obs, 

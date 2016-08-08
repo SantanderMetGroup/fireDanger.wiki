@@ -214,4 +214,4 @@ fwimean_skill <- fwiSkill(obs = fwimean_obs,
 plotFwiSkill(fwimean_skill)
 ```
 
-
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill.png)

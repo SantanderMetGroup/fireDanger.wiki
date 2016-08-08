@@ -79,7 +79,7 @@ str(obs)
 Loading and computing seasonal forecast data is usually a slow and heavy process, thus, it is recommendable using a land mask to reduce the amount of data for processing. 
 
 ```r
-mask <- get(load("/home/maialen/WORK/LOCAL/CONTRATA/data/cfs_mask.rda"))
+mask <- get(load("http://meteo.unican.es/work/fireDanger/data/cfs_mask.rda"))
 
 hindcast <- fwiWorld(dataset = "CFSv2_seasonal",
                dictionary = TRUE, 

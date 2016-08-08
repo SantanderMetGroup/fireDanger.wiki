@@ -210,13 +210,13 @@ skill <- veriApply("EnsRocss",
                        parallel = FALSE,
                        na.rm = T)
 
-cat1 <- easyVeri2grid(easyVeri.mat = rpss.corr$cat1,
+cat1 <- easyVeri2grid(easyVeri.mat = skill$cat1,
                               obs.grid = obs,
                               verifun = "EnsRocss")
-cat2 <- easyVeri2grid(easyVeri.mat = rpss.corr$cat2,
+cat2 <- easyVeri2grid(easyVeri.mat = skill$cat2,
                               obs.grid = obs,
                               verifun = "EnsRocss")
-cat3 <- easyVeri2grid(easyVeri.mat = rpss.corr$cat3,
+cat3 <- easyVeri2grid(easyVeri.mat = skill$cat3,
                               obs.grid = obs,
                               verifun = "EnsRocss")
 

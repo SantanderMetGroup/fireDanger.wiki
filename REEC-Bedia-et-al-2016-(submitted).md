@@ -175,7 +175,7 @@ fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRU
 plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/cfs.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_cfs.png)
 
 
 Other common FWI climatologies are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):

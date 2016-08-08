@@ -211,6 +211,9 @@ fwimean_skill <- fwiSkill(obs = fwimean_obs,
                      fcst = fwimean_hind, 
                      verifun = "EnsRocss",
                      prob = c(1/3, 2/3))
+```
+We can plot the output using plotFwiSkill. The resulting figure will give a plot for each tercile:
+```r
 plotFwiSkill(fwimean_skill)
 ```
 

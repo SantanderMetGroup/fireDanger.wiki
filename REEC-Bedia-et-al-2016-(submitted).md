@@ -76,7 +76,7 @@ str(obs)
 
 ### Seasonal Forecast Hindcast
 
-Loading and computing seasonal forecast data is usually a slow and heavy process, thus, it is recommendable using a land mask to reduce the amount of data for processing. The land mask for CFS seasonal forecast data is available for loading.
+Loading and computing seasonal forecast data is usually a slow and heavy process, thus, it is recommendable using a land mask to reduce the amount of data for processing. The land mask for CFS seasonal forecast data is available for download.
 
 ```r
 download.file("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda", destfile = "mydirectory/cfs_mask.rda")

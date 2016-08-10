@@ -106,9 +106,7 @@ str(obs)
 It is recommendable using a land mask to reduce the amount of data for processing. The land mask for CFS seasonal forecast data is available for download.
 
 ```r
-download.file("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda", destfile = "mydirectory/cfs_mask.rda")
-
-mask <- get(load("mydirectory/cfs_mask.rda"))
+load(url("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda"), verbose = TRUE)
 
 hindcast <- fwiGrid(multigrid = multigrid_hind,
                mask = mask,

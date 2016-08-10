@@ -1,7 +1,9 @@
 
-This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of R-package `fireDanger`, that contains the functionalities for loading seasonal forecast data and computing the Fire Weather Index (FWI). Packages `downscaleR` and `easyVerification` have also been used for data manipulation, bias correction and verification. 
+This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR` and `easyVerification` have also been used for data loading, manipulation, bias correction and verification. 
 
-Package `fireDanger` depends on package loadeR.ECOMS for data loading. loadeR.ECOMS ...
+##Loading data
+
+loadeR.ECOMS
 
 The User Data Gateway (UDG) is the one stop shop for climate data access maintained by the Santander MetGroup. The UDG builds on the [THREDDS Access Portal (UDG-TAP)](http://meteo.unican.es/udg-tap/home) which is the entry point for authentication and data access ([information for registration](https://meteo.unican.es/trac/wiki/udg/registration)). Authorization is organized in thematic groups, according to the data policies of different projects and international initiatives. There is also public data available that is open for everyone, for instance, the NCEP/NCAR Reanalysis 1 data, that is used in this worked example. After registration, a username and pasword is provided to [sign in](http://meteo.unican.es/udg-tap/signin?referrer=http://meteo.unican.es/udg-tap/user/datasets). 
 
@@ -11,9 +13,8 @@ When loading data from the UDG, the ncml file is accessed remotely, requiring an
 loginUDG(username = "myuser", password = "mypassword")
 ```
 
-##Loading data
-
 For more information on data formats and loading, visit the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki).
+
 
 ```r
 dataset <- "CFSv2_seasonal"
@@ -25,7 +26,7 @@ latLim <- c(30, 45)
 lonLim <- c(10, 30)
 ```
 
-In this case, we are calculating seasonal FWI for a smaller domain of the study area considered in Bedia et al, 2016. Function `fwiWorld` loads daily data for the entire period (years <- 1983:2009) but computes the FWI for each year separately. 
+In this case, we are going to calculate seasonal FWI for a smaller domain of the study area considered in Bedia et al, 2016. 
 
 ```r
 #loading needed variables

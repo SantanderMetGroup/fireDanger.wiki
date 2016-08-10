@@ -1,5 +1,5 @@
 
-This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR` and `easyVerification` have also been used for data loading, manipulation, bias correction and verification. 
+This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR` and `easyVerification` have also been used for data loading, data manipulation, bias correction and verification. 
 
 ##Loading data
 

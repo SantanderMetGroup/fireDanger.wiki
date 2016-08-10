@@ -24,7 +24,7 @@ years <- 1983:2009
 latLim <- c(30, 45)
 lonLim <- c(10, 30)
 
-#loading needed variables
+#loading variables
 Tm <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "tas", dictionary = dictionary, 
                           season = season, years = years, leadMonth = leadMonth, time = "DD",
                           aggr.d = "mean")

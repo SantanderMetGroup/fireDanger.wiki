@@ -109,7 +109,7 @@ download.file("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda", d
 mask <- get(load("mydirectory/cfs_mask.rda"))
 
 hindcast <- fwiGrid(multigrid = multigrid_hind,
-               mask = NULL,
+               mask = mask,
                return.all = FALSE, 
                init.pars = c(85, 6, 15),
                parallel = FALSE,

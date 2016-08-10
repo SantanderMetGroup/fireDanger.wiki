@@ -3,9 +3,7 @@ This is a worked example that reproduces the steps followed in Bedia et al, 2016
 
 ##Loading data
 
-loadeR.ECOMS
-
-The User Data Gateway (UDG) is the one stop shop for climate data access maintained by the Santander MetGroup. The UDG builds on the [THREDDS Access Portal (UDG-TAP)](http://meteo.unican.es/udg-tap/home) which is the entry point for authentication and data access ([information for registration](https://meteo.unican.es/trac/wiki/udg/registration)). Authorization is organized in thematic groups, according to the data policies of different projects and international initiatives. There is also public data available that is open for everyone, for instance, the NCEP/NCAR Reanalysis 1 data, that is used in this worked example. After registration, a username and pasword is provided to [sign in](http://meteo.unican.es/udg-tap/signin?referrer=http://meteo.unican.es/udg-tap/user/datasets). 
+`loadeR.ECOMS` is the R-package for accessing remote datasets from the User Data Gateway (UDG), which is the one stop shop for climate data access maintained by the Santander MetGroup. The UDG builds on the [THREDDS Access Portal (UDG-TAP)](http://meteo.unican.es/udg-tap/home) which is the entry point for authentication and data access ([information for registration](https://meteo.unican.es/trac/wiki/udg/registration)). Authorization is organized in thematic groups, according to the data policies of different projects and international initiatives. There is also public data available that is open for everyone, for instance, the NCEP/NCAR Reanalysis 1 data, that is used in this worked example. After registration, a username and pasword is provided to [sign in](http://meteo.unican.es/udg-tap/signin?referrer=http://meteo.unican.es/udg-tap/user/datasets). 
 
 When loading data from the UDG, the ncml file is accessed remotely, requiring an additional previous step to sign in, for which function `loginUDG` is used: 
 
@@ -15,6 +13,7 @@ loginUDG(username = "myuser", password = "mypassword")
 
 For more information on data formats and loading, visit the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki).
 
+Next we are loading the variables needed for computing the FWI with function `loadECOMS`. We will consider a smaller domain (latLim = c(30, 45); lonLim = c(10, 30)) of the study area encompassed in Bedia et al, 2016. 
 
 ```r
 dataset <- "CFSv2_seasonal"
@@ -24,12 +23,8 @@ dictionary <- TRUE
 years <- 1983:2009
 latLim <- c(30, 45)
 lonLim <- c(10, 30)
-```
-
-In this case, we are going to calculate seasonal FWI for a smaller domain of the study area considered in Bedia et al, 2016. 
-
-```r
 #loading needed variables
+
 Tm <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "tas", dictionary = dictionary, 
                           season = season, years = years, leadMonth = leadMonth, time = "DD",
                           aggr.d = "mean")
@@ -42,6 +37,11 @@ r <- loadECOMS(dataset,  latLim = latLim,  lonLim = lonLim, var = "tp", dictiona
 W <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "wss", dictionary = dictionary, 
                          season = season, years = years, time = "DD",
                          aggr.d = "mean")
+
+```
+
+
+```r
 #Convert wss units from m/s to km/h
 W$Data <- W$Data*3.6
 #set again the dimensions of W
@@ -49,6 +49,7 @@ attr(W$Data, "dimensions") <- attr(r$Data, "dimensions")
 #make multigrid
 multigrid_hind <- makeMultiGrid(Tm, H, r, W)
 ```
+
 The same oparation is repeated to get the multigrid of the observations, in this case we will use the WFDEI dataset.
 
 ```{r}

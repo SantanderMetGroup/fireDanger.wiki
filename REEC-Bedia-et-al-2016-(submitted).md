@@ -26,16 +26,33 @@ lonLim <- c(10, 30)
 
 In this case, we are calculating seasonal FWI for a smaller domain of the study area considered in Bedia et al, 2016. Function `fwiWorld` loads daily data for the entire period (years <- 1983:2009) but computes the FWI for each year separately. 
 
+```r
+#loading needed variables
+Tm <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "tas", dictionary = dictionary, 
+                          season = season, years = years, leadMonth = leadMonth, time = "DD",
+                          aggr.d = "mean")
+H <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "hurs", dictionary = dictionary, 
+                         season = season, years = years, leadMonth = leadMonth, time = "DD",
+                         aggr.d = "min")
+r <- loadECOMS(dataset,  latLim = latLim,  lonLim = lonLim, var = "tp", dictionary = dictionary, 
+                         season = season, years = years, time = "DD",
+                         aggr.d = "sum")
+W <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "wss", dictionary = dictionary, 
+                         season = season, years = years, time = "DD",
+                         aggr.d = "mean")
+#Convert wss units from m/s to km/h
+W$Data <- W$Data*3.6
+#set again the dimensions of W
+attr(W$Data, "dimensions") <- attr(r$Data, "dimensions") 
+#make multigrid
+multigrid_hind <- makeMultiGrid(Tm, H, r, W)
+```
 
 ###Observations
 
 ```r
-obs <- fwiWorld(dataset = "WFDEI",
-               dictionary = dictionary, 
-               years = years,
-               season = season, 
-               lonLim = lonLim,
-               latLim = latLim,
+obs <- fwiGrid(multigrid = multigrid_obs,
+               mask = NULL,
                return.all = FALSE, 
                init.pars = c(85, 6, 15),
                parallel = FALSE,
@@ -83,14 +100,8 @@ download.file("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda", d
 
 mask <- get(load("mydirectory/cfs_mask.rda"))
 
-hindcast <- fwiWorld(dataset = "CFSv2_seasonal",
-               dictionary = TRUE, 
-               years = years,
-               season = season, 
-               lonLim = lonLim,
-               latLim = latLim,
-               leadMonth = leadMonth,
-               mask = mask,
+hindcast <- fwiGrid(multigrid = multigrid_hind,
+               mask = NULL,
                return.all = FALSE, 
                init.pars = c(85, 6, 15),
                parallel = FALSE,

@@ -217,7 +217,7 @@ In the following we will use only the fwimean climatology.
 
 To compute different scores that give a measure of the skill of the forecast we use function `veriApply` from package `easyVerification`. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss").
 
-Before calculating the skill, we need to interpolate the observations to the same grid as CFS's. This is easily done with 
+Before calculating the skill, we need to interpolate the observations to the same grid as CFS's. This is easily done with functions `interpGrid` and `getGrid` from package `downscaleR`.
 
 ```r
 interpGrid(fwimean_obs, getGrid

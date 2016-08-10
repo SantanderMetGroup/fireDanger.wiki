@@ -11,7 +11,7 @@ When loading data from the UDG, the ncml file is accessed remotely, requiring an
 loginUDG(username = "myuser", password = "mypassword")
 ```
 
-For more information on data formats and loading, visit the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki).
+For more information on data formats and loading, visit the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki) and [loadeR.ECOMS](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage).
 
 Next we are loading the variables needed for computing the FWI with function `loadECOMS`. We will consider a smaller domain (latLim = c(30, 45); lonLim = c(10, 30)) of the study area encompassed in Bedia et al, 2016. 
 

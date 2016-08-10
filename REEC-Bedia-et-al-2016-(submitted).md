@@ -16,6 +16,7 @@ loginUDG(username = "myuser", password = "mypassword")
 For more information on data formats and loading, visit the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki).
 
 ```r
+dataset <- "CFSv2_seasonal"
 season <- 5:9
 leadMonth <- 0
 dictionary <- TRUE
@@ -47,8 +48,15 @@ attr(W$Data, "dimensions") <- attr(r$Data, "dimensions")
 #make multigrid
 multigrid_hind <- makeMultiGrid(Tm, H, r, W)
 ```
+The same oparation is repeated to get the multigrid of the observations, in this case we will use the WFDEI dataset.
 
-###Observations
+```{r}
+dataset <- "WFDEI"
+```
+## FWI calulation
+
+### Observations
+
 
 ```r
 obs <- fwiGrid(multigrid = multigrid_obs,
@@ -93,7 +101,7 @@ str(obs)
 
 ### Seasonal Forecast Hindcast
 
-Loading and computing seasonal forecast data is usually a slow and heavy process, thus, it is recommendable using a land mask to reduce the amount of data for processing. The land mask for CFS seasonal forecast data is available for download.
+It is recommendable using a land mask to reduce the amount of data for processing. The land mask for CFS seasonal forecast data is available for download.
 
 ```r
 download.file("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda", destfile = "mydirectory/cfs_mask.rda")

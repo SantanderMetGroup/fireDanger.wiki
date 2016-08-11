@@ -1,7 +1,7 @@
 Welcome to the fireDanger wiki 
 
 In this repository you will find some R functions for the calculation of several popular indices for fire risk assessment based on meteorological data, and related utilities. Please follow the links below to the help pages for each of them (under construction).
-
+* [Package Installation] (https://github.com/jbedia/fireDanger/wiki/Installation)
 * [Canadian Fire Weather Index System] (https://github.com/jbedia/fireDanger/wiki/fwi)
 * [Nesterov Index] (https://github.com/jbedia/fireDanger/wiki/nesterovIndex)
 * [Keetch-Byram Drought Index] (https://github.com/jbedia/fireDanger/wiki/kbdi)

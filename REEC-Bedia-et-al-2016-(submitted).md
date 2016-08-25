@@ -219,15 +219,17 @@ To compute different scores that give a measure of the skill of the forecast we 
 
 Before calculating the skill, we need to interpolate the observations to the same grid as CFS's. This is easily done with functions `interpGrid` and `getGrid` from package `downscaleR`.
 
+
 ```r
-fwimean_obs <- interpGrid(fwimean_obs, getGrid(fwimean_hind))
+fwimean_hind_detrend <- detrendGrid(fwimean_hind)
+fwimean_obs <- interpGrid(fwimean_obs, getGrid(fwimean_hind_detrend))
 ```
 
 ### ROC Skill Score
 
 ```r
 skill <- veriApply("EnsRocss",
-                       fcst = fwimean_hind$Data,
+                       fcst = fwimean_hind_detrend$Data,
                        obs = fwimean_obs$Data,
                        prob = c(1/3,2/3),
                        ensdim = 1,
@@ -251,7 +253,7 @@ Function `fwiSkill` in `fireDanger` does the procedure above in a single step an
 
 ```r
 fwimean_skill <- fwiSkill(obs = fwimean_obs, 
-                     fcst = fwimean_hind, 
+                     fcst = fwimean_hind_detrend, 
                      verifun = "EnsRocss",
                      prob = c(1/3, 2/3))
 ```

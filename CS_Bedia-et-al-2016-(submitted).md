@@ -1,9 +1,14 @@
 
 This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR` and `easyVerification` have also been used for data loading, data manipulation, bias correction and verification. 
 
-##Loading data
+## Accessing the User Data Gateway (UDG)
 
-`loadeR.ECOMS` is the R-package for accessing remote datasets from the User Data Gateway (UDG), which is the one stop shop for climate data access maintained by the Santander MetGroup. The UDG builds on the [THREDDS Access Portal (UDG-TAP)](http://meteo.unican.es/udg-tap/home) which is the entry point for authentication and data access ([information for registration](https://meteo.unican.es/trac/wiki/udg/registration)). Authorization is organized in thematic groups, according to the data policies of different projects and international initiatives. There is also public data available that is open for everyone, for instance, the NCEP/NCAR Reanalysis 1 data, that is used in this worked example. After registration, a username and pasword is provided to [sign in](http://meteo.unican.es/udg-tap/signin?referrer=http://meteo.unican.es/udg-tap/user/datasets). 
+The User Data Gateway is the one stop shop for climate data access maintained by the Santander MetGroup. The UDG builds on the [THREDDS Access Portal (UDG-TAP)](http://meteo.unican.es/udg-tap/home) which is the entry point for authentication and data access ([information for registration](https://meteo.unican.es/trac/wiki/udg/registration)). Authorization is organized in thematic groups, according to the data policies of different projects and international initiatives. There is also public data available that is open for everyone, for instance, the NCEP/NCAR Reanalysis 1 data, that is used in this worked example. After registration, a username and password is provided to [sign in](http://meteo.unican.es/udg-tap/signin?referrer=http://meteo.unican.es/udg-tap/user/datasets). 
+
+
+### Loading data using the R interface
+
+`loadeR.ECOMS` is the R-package providing transparent access to different seasonal forecast products available through the UDG (see the complete [Table of available datasets and variables](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog)). Further details on this package are available at the [loadeR.ECOMS wiki](http://meteo.unican.es/trac/wiki/udg/ecoms/RPackage).
 
 Prior to accessing the data at UDG, the credentials need to be set. This can be done within R using the function `loginUDG`: 
 
@@ -11,9 +16,9 @@ Prior to accessing the data at UDG, the credentials need to be set. This can be 
 loginUDG(username = "myuser", password = "mypassword")
 ```
 
-For more information on data formats and loading, visit the [wiki of loadeR](https://github.com/SantanderMetGroup/loadeR/wiki) and [loadeR.ECOMS](https://meteo.unican.es/trac/wiki/udg/ecoms/RPackage).
+Next we are loading the variables needed for computing the FWI with function `loadECOMS`. For the sake of brevity, we will consider a smaller spatio-temporal domain studied in the paper. In this case, we will focus on a  window centred on the region exhibiting more skill and we will load a 13-year period (1983-1995) instead of the whole hindcast period. In addition, we will develop the example using the NCEP's CFS-v2 hindcast instead of ECMWF System4, as the former is a public product, while System4 has restricted access, thus ensuring the maximum reachability of this tutorial.
 
-Next we are loading the variables needed for computing the FWI with function `loadECOMS`. We will consider a smaller domain (latLim = c(30, 45); lonLim = c(10, 30)) of the study area encompassed in Bedia et al, 2016. 
+A few arguments are used to unequivocally define the seasonal forecast request (type `?load.ECOMS` for details):
 
 ```r
 dataset <- "CFSv2_seasonal"
@@ -23,21 +28,27 @@ dictionary <- TRUE
 years <- 1983:1995
 latLim <- c(30, 45)
 lonLim <- c(10, 30)
+members <- 1:15
+```
 
-#loading variables
-Tm <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "tas", dictionary = dictionary, 
-                          season = season, years = years, leadMonth = leadMonth, time = "DD",
-                          aggr.d = "mean")
-H <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "hurs", dictionary = dictionary, 
+Note that in order to reproduce the paper results (based on System 4), the argument dataset should be set to `dataset = "System4_seasonal_15"`, leaving the rest of commands and instructions as they are. Thus, the `loadeR.ECOMS` package has been conceived as "user-transparent", in the sense that the users do not need to worry about the technical complexities regarding member definition (see e.g. [how CFS-v2 members have been defined](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/datasets/CFSv2)) and/or the different variable naming and units. In addition, the `aggr.d` argument allows to perform time aggregation of sub-daily variables on-the-fly, as required for daily accumulated precipitation. For instantaneous variables, the argument `time` would be set to the corresponding verification time. This ensures the maximum reproducibility of the results, that may be altered to some extent depending on the various aggregation options.
+
+In this example, we will use aggregated data to illustrate this capability. This would be the proxy-based approach for the calculation of FWI used for the generation of the state-of-the-art future FWI projections for Europe (Bedia et al 2014).
+
+
+```r
+Tm <- loadECOMS(dataset, latLim = latLim, lonLim = lonLim, var = "tas", dictionary = dictionary, 
                          season = season, years = years, leadMonth = leadMonth, time = "DD",
-                         aggr.d = "min")
-r <- loadECOMS(dataset,  latLim = latLim,  lonLim = lonLim, var = "tp", dictionary = dictionary, 
-                         season = season, years = years, time = "DD",
-                         aggr.d = "sum")
-W <- loadECOMS(dataset,  latLim = latLim, lonLim = lonLim, var = "wss", dictionary = dictionary, 
-                         season = season, years = years, time = "DD",
                          aggr.d = "mean")
-
+H <- loadECOMS(dataset, latLim = latLim, lonLim = lonLim, var = "hurs", dictionary = dictionary, 
+                        season = season, years = years, leadMonth = leadMonth, time = "DD",
+                        aggr.d = "min")
+r <- loadECOMS(dataset, latLim = latLim,  lonLim = lonLim, var = "tp", dictionary = dictionary, 
+                        season = season, years = years, time = "DD",
+                        aggr.d = "sum")
+W <- loadECOMS(dataset, latLim = latLim, lonLim = lonLim, var = "wss", dictionary = dictionary, 
+                        season = season, years = years, time = "DD",
+                        aggr.d = "mean")
 ```
 
 

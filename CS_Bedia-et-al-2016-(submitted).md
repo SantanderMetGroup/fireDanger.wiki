@@ -225,8 +225,9 @@ Before calculating the skill, we need to interpolate the observations to the sam
 
 
 ```r
+fwimean_obs_detrend <- detrendGrid(fwimean_obs)
 fwimean_hind_detrend <- detrendGrid(fwimean_hind)
-fwimean_obs <- interpGrid(fwimean_obs, getGrid(fwimean_hind_detrend))
+fwimean_obs_detrend <- interpGrid(fwimean_obs_detrend, getGrid(fwimean_hind_detrend))
 ```
 
 ### ROC Skill Score
@@ -234,7 +235,7 @@ fwimean_obs <- interpGrid(fwimean_obs, getGrid(fwimean_hind_detrend))
 ```r
 skill <- veriApply("EnsRocss",
                        fcst = fwimean_hind_detrend$Data,
-                       obs = fwimean_obs$Data,
+                       obs = fwimean_obs_detrend$Data,
                        prob = c(1/3,2/3),
                        ensdim = 1,
                        tdim = 2,
@@ -242,13 +243,13 @@ skill <- veriApply("EnsRocss",
                        na.rm = T)
 
 cat1 <- easyVeri2grid(easyVeri.mat = skill$cat1,
-                              obs.grid = fwimean_obs,
+                              obs.grid = fwimean_obs_detrend,
                               verifun = "EnsRocss")
 cat2 <- easyVeri2grid(easyVeri.mat = skill$cat2,
-                              obs.grid = fwimean_obs,
+                              obs.grid = fwimean_obs_detrend,
                               verifun = "EnsRocss")
 cat3 <- easyVeri2grid(easyVeri.mat = skill$cat3,
-                              obs.grid = fwimean_obs,
+                              obs.grid = fwimean_obs_detrend,
                               verifun = "EnsRocss")
 
 ```

@@ -267,7 +267,7 @@ We can plot the output using `plotFwiSkill`. The resulting figure will give a pl
 plotFwiSkill(fwimean_skill)
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill1.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill_cat.png)
 
 
 ### Tercile validation

@@ -16,7 +16,7 @@ Prior to accessing the data at UDG, the credentials need to be set. This can be 
 loginUDG(username = "myuser", password = "mypassword")
 ```
 
-Next we are loading the variables needed for computing the FWI with function `loadECOMS`. For the sake of brevity, we will consider a smaller spatio-temporal domain studied in the paper. In this case, we will focus on a  window centred on the region exhibiting more skill and we will load a 13-year period (1983-1995) instead of the whole hindcast period. In addition, we will develop the example using the NCEP's CFS-v2 hindcast instead of ECMWF System4, as the former is a public product, while System4 has restricted access, thus ensuring the maximum reachability of this tutorial.
+Next we are loading the variables needed for computing the FWI with function `loadECOMS`. For the sake of brevity, we will consider a smaller spatio-temporal domain studied in the paper. In this case, we will develop the example using the NCEP's CFS-v2 hindcast instead of ECMWF System4, as the former is a public product, while System4 has restricted access, thus ensuring the maximum reachability of this tutorial. In addition,  we will focus on a  window centred on the region exhibiting more skill and we will load a 27-year period (1983-2009; the available hindcast period for CFS-v2).
 
 A few arguments are used to unequivocally define the seasonal forecast request (type `?load.ECOMS` for details):
 
@@ -25,7 +25,7 @@ dataset <- "CFSv2_seasonal"
 season <- 5:9
 leadMonth <- 0
 dictionary <- TRUE
-years <- 1983:1995
+years <- 1983:2009
 latLim <- c(30, 45)
 lonLim <- c(10, 30)
 members <- 1:15
@@ -185,7 +185,7 @@ str(fwimean_obs)
 plotClimatology(climatology(fwimean_obs), backdrop.theme = "coastline")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_obs.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimeanObs.png)
 
 
 The same procedure is applied to the hindcast:
@@ -198,7 +198,7 @@ fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRU
 plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_hind.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimeanHind.png)
 
 
 Other common FWI climatologies are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):
@@ -267,7 +267,7 @@ We can plot the output using `plotFwiSkill`. The resulting figure will give a pl
 plotFwiSkill(fwimean_skill)
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill_cat.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill2.png)
 
 
 ### Tercile validation

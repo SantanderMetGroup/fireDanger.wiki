@@ -20,7 +20,7 @@ dataset <- "CFSv2_seasonal"
 season <- 5:9
 leadMonth <- 0
 dictionary <- TRUE
-years <- 1983:2009
+years <- 1983:1995
 latLim <- c(30, 45)
 lonLim <- c(10, 30)
 
@@ -106,10 +106,7 @@ str(obs)
 It is recommendable using a land mask to reduce the amount of data for processing. The land mask for CFS seasonal forecast data is available for download.
 
 ```r
-load(url("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda"), verbose = TRUE)
-
 hindcast <- fwiGrid(multigrid = multigrid_hind,
-               mask = mask,
                return.all = FALSE, 
                init.pars = c(85, 6, 15),
                parallel = FALSE,
@@ -134,6 +131,7 @@ hindcast_bc <- biasCorrection(y = obs, x = hindcast, newdata = hindcast, method 
 ```r
 quickDiagnostics(obs, hindcast, hindcast_bc)
 ```
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/quickdiag.png)
 
 
 ## Calculating FWI climatologies

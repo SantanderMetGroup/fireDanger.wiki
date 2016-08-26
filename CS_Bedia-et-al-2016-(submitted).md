@@ -268,3 +268,14 @@ plotFwiSkill(fwimean_skill)
 ```
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill1.png)
+
+
+### Tercile validation
+
+```r
+fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(39,40), lonLim = c(20,22))
+fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(39,40), lonLim = c(20,22))
+
+tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, year.target = 1983:1995, color.pal = "reds")
+```
+

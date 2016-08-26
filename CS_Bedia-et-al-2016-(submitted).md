@@ -128,11 +128,6 @@ library(downscaleR)
 hindcast_bc <- biasCorrection(y = obs, x = hindcast, newdata = hindcast, method = "eqm")
 ```
 
-```r
-quickDiagnostics(obs, hindcast, hindcast_bc)
-```
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/quickdiag.png)
-
 
 ## Calculating FWI climatologies
 

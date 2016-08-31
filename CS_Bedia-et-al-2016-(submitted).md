@@ -53,12 +53,12 @@ H <- loadECOMS(dataset, var = "hurs",
 ## Load precipitation
 r <- loadECOMS(dataset, var = "tp",
                latLim = latLim,  lonLim = lonLim,  
-               season = season, years = years,
+               season = season, years = years, leadMonth = leadMonth,
                time = "DD", aggr.d = "sum")
 ## Load wind speed
 W <- loadECOMS(dataset, var = "wss",
                latLim = latLim, lonLim = lonLim,  
-               season = season, years = years,
+               season = season, years = years, leadMonth = leadMonth,
                time = "DD", aggr.d = "mean")
 ```
 
@@ -71,11 +71,13 @@ Note that the standard units of `wss` are m/s. Thus, an intermediate step is nee
 W$Data <- W$Data*3.6
 ## Preserve attributes (copied from e.g. precip)
 attr(W$Data, "dimensions") <- attr(r$Data, "dimensions") 
+## Update "units" attribute
+attr(W$Variable, "units") <- "km.h-1"
 ## make multigrid
 multigrid_hind <- makeMultiGrid(Tm, H, r, W)
 ```
 
-The same oparation is repeated to get the multigrid of the observations, in this case we will use the WFDEI dataset.
+The same operation is repeated to get the multigrid of the observations, in this case we will use the WFDEI dataset.
 
 ```{r}
 dataset <- "WFDEI"

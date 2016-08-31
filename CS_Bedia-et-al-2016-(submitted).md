@@ -16,6 +16,8 @@ Prior to accessing the data at UDG, the credentials need to be set. This can be 
 loginUDG(username = "myuser", password = "mypassword")
 ```
 
+#### Loading seasonal forecast data
+
 Next we are loading the variables needed for computing the FWI with function `loadECOMS`. For the sake of brevity, we will consider a smaller spatio-temporal domain studied in the paper. In this case, we will develop the example using the NCEP's CFS-v2 hindcast instead of ECMWF System4, as the former is a public product, while System4 has restricted access, thus ensuring the maximum reachability of this tutorial. In addition,  we will focus on a  window centred on the region exhibiting more skill and we will load a 27-year period (1983-2009; the available hindcast period for CFS-v2).
 
 A few arguments are used to unequivocally define the seasonal forecast request (type `?load.ECOMS` for details):
@@ -41,22 +43,22 @@ Finally, the arguments `lonLim` and `latLim` provide the longitudinal and latitu
 
 ```r
 ## Load temperature
-Tm <- loadECOMS(dataset, var = "tas", 
+Tm <- loadECOMS(dataset, var = "tas", members = members,
                 latLim = latLim, lonLim = lonLim, 
                 season = season, years = years, leadMonth = leadMonth,
                 time = "DD", aggr.d = "mean")
 ## Load relative humidity
-H <- loadECOMS(dataset, var = "hurs",
+H <- loadECOMS(dataset, var = "hurs", members = members,
                latLim = latLim, lonLim = lonLim,  
                season = season, years = years, leadMonth = leadMonth,
                time = "DD", aggr.d = "min")
 ## Load precipitation
-r <- loadECOMS(dataset, var = "tp",
+r <- loadECOMS(dataset, var = "tp", members = members,
                latLim = latLim,  lonLim = lonLim,  
                season = season, years = years, leadMonth = leadMonth,
                time = "DD", aggr.d = "sum")
 ## Load wind speed
-W <- loadECOMS(dataset, var = "wss",
+W <- loadECOMS(dataset, var = "wss", members = members,
                latLim = latLim, lonLim = lonLim,  
                season = season, years = years, leadMonth = leadMonth,
                time = "DD", aggr.d = "mean")
@@ -64,7 +66,7 @@ W <- loadECOMS(dataset, var = "wss",
 
 Note that neither relative humidity (`hurs`), nor wind speed (`wss`) are original variables produced by the CFSv2 model (see the table of [available variables](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog)). These variables are computed on-the-fly by using the `loadeR.ECOMS` R interface to the UDG, greatly facilitating data processing to the user. 
 
-Note that the standard units of `wss` are m/s. Thus, an intermediate step is needed to convert to Km/h, as required for FWI calculation. After this operation, the four input variables are "stacked" in a single `multigrid`, which is an special object containing several variables as an extra-dimension, that ensures their spatio-temporal consistency, either for downscaling, EOF/PCA analyses or, as in this case, to construct a FWI grid with `fireDanger`. We use to this aim the multigrid constructor `makeMultiGrid`:
+Also note that the standard units of `wss` are m/s. Thus, an intermediate step is needed to convert to Km/h, as required for FWI calculation. After this operation, the four input variables are "stacked" in a single `multigrid`, which is an special object containing several variables as an extra-dimension, that ensures their spatio-temporal consistency, either for downscaling, EOF/PCA analyses or, as in this case, to construct a FWI grid with `fireDanger`. We use to this aim the multigrid constructor `makeMultiGrid`:
 
 ```r
 ## Convert wss units from m/s to km/h
@@ -77,10 +79,13 @@ attr(W$Variable, "units") <- "km.h-1"
 multigrid_hind <- makeMultiGrid(Tm, H, r, W)
 ```
 
-The same operation is repeated to get the multigrid of the observations, in this case we will use the WFDEI dataset.
+The same operation is repeated to get the multigrid of the observations, in this case we will use the Watch Forcing Dataset based on ERA-Interim, as described in the paper (dataset = `WFDEI`). Note that in this case the arguments `leadMonth` and `members`, particular for predictions, do not apply. Also, because the WFDEI variables [currently available](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog) are already daily aggregated, there is no need to specify particular time aggregation options, as the default will load the maximum temporal resolution.
+
+As `loadeR.ECOMS` performs dataset homogenization, there is no need to change the variable nomenclature. Similarly, the variables loaded will have exactly the same units as with the CFSv2 dataset, and thus the conversion from m/s to km/h will be needed again for the observations:
 
 ```{r}
 dataset <- "WFDEI"
+
 ```
 ## FWI calulation
 

@@ -8,7 +8,7 @@ The User Data Gateway is the one stop shop for climate data access maintained by
 
 ### Loading data using the R interface
 
-`loadeR.ECOMS` is the R-package providing transparent access to different seasonal forecast products available through the UDG (see the complete [Table of available datasets and variables](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog)). Further details on this package are available at the [loadeR.ECOMS wiki](http://meteo.unican.es/trac/wiki/udg/ecoms/RPackage).
+[`loadeR.ECOMS`](http://meteo.unican.es/trac/wiki/udg/ecoms/RPackage) is the R-package providing transparent access to different seasonal forecast products available through the UDG (see the complete [Table of available datasets and variables](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog)).
 
 Prior to accessing the data at UDG, the credentials need to be set. This can be done within R using the function `loginUDG`: 
 
@@ -24,7 +24,6 @@ A few arguments are used to unequivocally define the seasonal forecast request (
 dataset <- "CFSv2_seasonal"
 season <- 5:9
 leadMonth <- 0
-dictionary <- TRUE
 years <- 1983:2009
 latLim <- c(30, 45)
 lonLim <- c(10, 30)
@@ -35,29 +34,44 @@ Note that in order to reproduce the paper results (based on System 4), the argum
 
 In this example, we will use aggregated data to illustrate this capability. This would be the proxy-based approach for the calculation of FWI used for the generation of the state-of-the-art future FWI projections for Europe (Bedia et al 2014).
 
+The argument `leadMonth` indicates the initialization time of the predictions. This argument and the argument `season` (in months, from 1 to 12), unequivocally define the initialization time and the corresponding verification times to be chosen. In addition, the argument `years` indicates the whole analysis period. So, in this particular case, we are loading the May initialization (`leadMonth = 0` and `season = 5:9`), since the starting day (1 May) until the end of the target season (30 September). Note that the fire season considered in the paper is June-September (JJAS), but the predictions for May are also considered in order to compute FWI a few weeks before the start of the season as a spin-up period for FWI stabilization (see Sec. 2.1 in the paper).
+
+Finally, the arguments `lonLim` and `latLim` provide the longitudinal and latitudinal boundaries of the spatial domain, while the argument `members` indicates the number of ensemble members to be considered (15 in this case). 
+
 
 ```r
-Tm <- loadECOMS(dataset, latLim = latLim, lonLim = lonLim, var = "tas", dictionary = dictionary, 
-                         season = season, years = years, leadMonth = leadMonth, time = "DD",
-                         aggr.d = "mean")
-H <- loadECOMS(dataset, latLim = latLim, lonLim = lonLim, var = "hurs", dictionary = dictionary, 
-                        season = season, years = years, leadMonth = leadMonth, time = "DD",
-                        aggr.d = "min")
-r <- loadECOMS(dataset, latLim = latLim,  lonLim = lonLim, var = "tp", dictionary = dictionary, 
-                        season = season, years = years, time = "DD",
-                        aggr.d = "sum")
-W <- loadECOMS(dataset, latLim = latLim, lonLim = lonLim, var = "wss", dictionary = dictionary, 
-                        season = season, years = years, time = "DD",
-                        aggr.d = "mean")
+## Load temperature
+Tm <- loadECOMS(dataset, var = "tas", 
+                latLim = latLim, lonLim = lonLim, 
+                season = season, years = years, leadMonth = leadMonth,
+                time = "DD", aggr.d = "mean")
+## Load relative humidity
+H <- loadECOMS(dataset, var = "hurs",
+               latLim = latLim, lonLim = lonLim,  
+               season = season, years = years, leadMonth = leadMonth,
+               time = "DD", aggr.d = "min")
+## Load precipitation
+r <- loadECOMS(dataset, var = "tp",
+               latLim = latLim,  lonLim = lonLim,  
+               season = season, years = years,
+               time = "DD", aggr.d = "sum")
+## Load wind speed
+W <- loadECOMS(dataset, var = "wss",
+               latLim = latLim, lonLim = lonLim,  
+               season = season, years = years,
+               time = "DD", aggr.d = "mean")
 ```
 
+Note that neither relative humidity (`hurs`), nor wind speed (`wss`) are original variables produced by the CFSv2 model (see the table of [available variables](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog)). These variables are computed on-the-fly by using the `loadeR.ECOMS` R interface to the UDG, greatly facilitating data processing to the user. 
+
+Note that the standard units of `wss` are m/s. Thus, an intermediate step is needed to convert to Km/h, as required for FWI calculation. After this operation, the four input variables are "stacked" in a single `multigrid`, which is an special object containing several variables as an extra-dimension, that ensures their spatio-temporal consistency, either for downscaling, EOF/PCA analyses or, as in this case, to construct a FWI grid with `fireDanger`. We use to this aim the multigrid constructor `makeMultiGrid`:
 
 ```r
-#Convert wss units from m/s to km/h
+## Convert wss units from m/s to km/h
 W$Data <- W$Data*3.6
-#set again the dimensions of W
+## Preserve attributes (copied from e.g. precip)
 attr(W$Data, "dimensions") <- attr(r$Data, "dimensions") 
-#make multigrid
+## make multigrid
 multigrid_hind <- makeMultiGrid(Tm, H, r, W)
 ```
 

@@ -32,7 +32,7 @@ lonLim <- c(10, 30)
 members <- 1:15
 ```
 
-Note that in order to reproduce the paper results (based on System 4), the argument dataset should be set to `dataset = "System4_seasonal_15"`, leaving the rest of commands and instructions as they are. Thus, the `loadeR.ECOMS` package has been conceived as "user-transparent", in the sense that the users do not need to worry about the technical complexities regarding member definition (see e.g. [how CFS-v2 members have been defined](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/datasets/CFSv2)) and/or the different variable naming and units. In addition, the `aggr.d` argument allows to perform time aggregation of sub-daily variables on-the-fly, as required for daily accumulated precipitation. For instantaneous variables, the argument `time` would be set to the corresponding verification time. This ensures the maximum reproducibility of the results, that may be altered to some extent depending on the various aggregation options.
+Note that in order to reproduce the paper results (based on System 4), the argument dataset should be set to `dataset = "System4_seasonal_15"`, leaving the rest of commands and instructions unchanged. Thus, the `loadeR.ECOMS` package has been conceived as "user-transparent", in the sense that the users do not need to worry about the technical complexities regarding member definition (see e.g. [how CFS-v2 members have been defined](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/datasets/CFSv2)) and/or the different variable naming and units. In addition, the `aggr.d` argument allows to perform time aggregation of sub-daily variables on-the-fly, as required for daily accumulated precipitation. For instantaneous variables, the argument `time` would be set to the corresponding verification time. This ensures the maximum reproducibility of the results, that may be altered to some extent depending on the various aggregation options.
 
 In this example, we will use aggregated data to illustrate this capability. This would be the proxy-based approach for the calculation of FWI used for the generation of the state-of-the-art future FWI projections for Europe (Bedia et al 2014).
 
@@ -78,6 +78,7 @@ attr(W$Variable, "units") <- "km.h-1"
 ## make multigrid
 multigrid_hind <- makeMultiGrid(Tm, H, r, W)
 ```
+#### Loading Observations
 
 The same operation is repeated to get the multigrid of the observations, in this case we will use the Watch Forcing Dataset based on ERA-Interim, as described in the paper (dataset = `WFDEI`). Note that in this case the arguments `leadMonth` and `members`, particular for predictions, do not apply. Also, because the WFDEI variables [currently available](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog) are already daily aggregated, there is no need to specify particular time aggregation options, as the default will load the maximum temporal resolution.
 
@@ -86,8 +87,29 @@ As `loadeR.ECOMS` performs dataset homogenization, there is no need to change th
 ```{r}
 dataset <- "WFDEI"
 
+## Load temperature
+Tm.obs <- loadECOMS(dataset = dataset, var = "tas", 
+                latLim = latLim, lonLim = lonLim, 
+                season = season, years = years)
+## Load relative minimum humidity
+H.obs <- loadECOMS(dataset = dataset, var = "hursmin",
+               latLim = latLim, lonLim = lonLim,  
+               season = season, years = years)
+## Load precipitation
+r.obs <- loadECOMS(dataset = dataset, var = "tp",
+               latLim = latLim,  lonLim = lonLim,  
+               season = season, years = years)
+## Load wind speed
+W.obs <- loadECOMS(dataset = dataset, var = "wss",
+               latLim = latLim, lonLim = lonLim,  
+               season = season, years = years)
 ```
-## FWI calulation
+
+Conversion of standard units to km/h for windspeed:
+
+
+
+## FWI calculation
 
 ### Observations
 

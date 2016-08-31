@@ -1,5 +1,5 @@
 
-This is a worked example that reproduces the steps followed in Bedia et al, 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR` and `easyVerification` have also been used for data loading, data manipulation, bias correction and verification. 
+This is a worked example that reproduces the steps followed in Bedia _et al._ 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR` and `easyVerification` have also been used for data loading, data manipulation, bias correction and verification. 
 
 ## Accessing the User Data Gateway (UDG)
 
@@ -71,8 +71,6 @@ Also note that the standard units of `wss` are m/s. Thus, an intermediate step i
 ```r
 ## Convert wss units from m/s to km/h
 W$Data <- W$Data*3.6
-## Preserve attributes (copied from e.g. precip)
-attr(W$Data, "dimensions") <- attr(r$Data, "dimensions") 
 ## Update "units" attribute
 attr(W$Variable, "units") <- "km.h-1"
 ## make multigrid
@@ -85,6 +83,7 @@ The same operation is repeated to get the multigrid of the observations, in this
 As `loadeR.ECOMS` performs dataset homogenization, there is no need to change the variable nomenclature. Similarly, the variables loaded will have exactly the same units as with the CFSv2 dataset, and thus the conversion from m/s to km/h will be needed again for the observations:
 
 ```{r}
+## Define the target dataset
 dataset <- "WFDEI"
 
 ## Load temperature
@@ -105,14 +104,23 @@ W.obs <- loadECOMS(dataset = dataset, var = "wss",
                season = season, years = years)
 ```
 
-Conversion of standard units to km/h for windspeed:
+Conversion of standard units to km/h for windspeed (and metadata update):
 
+```r
+W.obs$Data <- W.obs$Data*3.6
+attr(W.obs$Variable, "units") <- "km.h-1"
+```
+And multigrid creation:
 
+```r
+multigrid_obs <- makeMultiGrid(Tm.obs, H.obs, r.obs, W.obs)
+```
 
 ## FWI calculation
 
-### Observations
+The function `fwiGrid` in package `fireDanger` is a wrapper of function `fwi` in the same package, that handles in a convenient way the model data structures ("grids") provided by the `loadeR` and `loadeR.ECOMS` packages. It operates on either ordinary grids (e.g. gridded observations, reanalysis...) or multi-member grids, as it is the case of seasonal forecast datasets. In the latter, FWI is computed member by member independently. The output is a grid containing the FWI, as well as all the metadata (dates, attributes etc.).
 
+### Calculating observed (WFDEI) FWI
 
 ```r
 obs <- fwiGrid(multigrid = multigrid_obs,

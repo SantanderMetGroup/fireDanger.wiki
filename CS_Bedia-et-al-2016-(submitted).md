@@ -118,62 +118,43 @@ multigrid_obs <- makeMultiGrid(Tm.obs, H.obs, r.obs, W.obs)
 
 ## FWI calculation
 
-The function `fwiGrid` in package `fireDanger` is a wrapper of function `fwi` in the same package, that handles in a convenient way the model data structures ("grids") provided by the `loadeR` and `loadeR.ECOMS` packages. It operates on either ordinary grids (e.g. gridded observations, reanalysis...) or multi-member grids, as it is the case of seasonal forecast datasets. In the latter, FWI is computed member by member independently. The output is a grid containing the FWI, as well as all the metadata (dates, attributes etc.).
+The function `fwiGrid` in package `fireDanger` is a wrapper of function `fwi` in the same package, that handles in a convenient way the model data structures ("grids") provided by the `loadeR` and `loadeR.ECOMS` packages. It operates on either ordinary grids (e.g. gridded observations, reanalysis...) or multi-member grids, as it is the case of seasonal forecast datasets. In the latter, FWI is computed member by member independently. The output is a grid containing the FWI, as well as all the metadata (dates, attributes etc.). 
+
+There are several arguments controlling the different options and output values. If these are not provided, the default FWI is computed. One optional (yet important) argument is the argument `mask`. It is a land mask that avoids FWI calculation on the sea. In this case, WFDEI is a land dataset, and therefore the argument can be omitted (default to `NULL`). However, in the case of CFSv2, it is highly advisable to apply a land-mask to avoid unnecessary calculations. 
 
 ### Calculating observed (WFDEI) FWI
 
 ```r
-obs <- fwiGrid(multigrid = multigrid_obs,
-               mask = NULL,
-               return.all = FALSE, 
-               init.pars = c(85, 6, 15),
-               parallel = FALSE,
-               max.ncores = 16,
-               ncores = NULL)
-
-```
-
-```r
-str(obs)
-
-## List of 4
-##  $ Variable:List of 2
-##   ..$ varName: chr "fwi"
-##   ..$ level  : NULL
-##   ..- attr(*, "use_dictionary")= logi FALSE
-##   ..- attr(*, "description")= chr "Fire Weather Index"
-##   ..- attr(*, "units")= chr "none"
-##   ..- attr(*, "longname")= chr "Fire Weather Index"
-##   ..- attr(*, "daily_agg_cellfun")= chr "none"
-##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
-##   ..- attr(*, "verification_time")= chr "DD"
-##  $ Data    : num [1:3294, 1:31, 1:41] 80.6 81.7 82.3 68.1 54 ...
-##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
-##  $ xyCoords:List of 2
-##  ..$ x: num [1:41] 10.2 10.8 11.2 11.8 12.2 ...
-##   ..$ y: num [1:31] 30.2 30.8 31.2 31.8 32.2 ...
-##   ..- attr(*, "projection")= chr "+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs +towgs84=0,0,0"
-##  $ Dates   :List of 2
-##   ..$ start: chr [1:3294] "1983-06-01 12:00:00 GMT" "1983-06-02 12:00:00 GMT" "1983-06-03 12:00:00 GMT" 
-## "1983-06-04 12:00:00 GMT" ...
-##   ..$ end  : chr [1:3294] "1983-06-01 12:00:00 GMT" "1983-06-02 12:00:00 GMT" "1983-06-03 12:00:00 GMT" 
-## "1983-06-04 12:00:00 GMT" ...
-##  - attr(*, "dataset")= chr "WFDEI"
-##  - attr(*, "source")= chr "ECOMS User Data Gateway"
-##  - attr(*, "URL")= chr "<http://meteo.unican.es/trac/wiki/udg/ecoms>"
+obs <- fwiGrid(multigrid = multigrid_obs)
 ```
 
 ### Seasonal Forecast Hindcast
 
+In this example, the CFSv2 model mask has been prepared in the grid format. It can be loaded from a remote url:
 
 ```r
-hindcast <- fwiGrid(multigrid = multigrid_hind,
-               return.all = FALSE, 
-               init.pars = c(85, 6, 15),
-               parallel = FALSE,
-               max.ncores = 16,
-               ncores = NULL)
+load(url("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda"), verbose = TRUE)
+``` 
+
+The object `mask` is passed to the argument of the same name:
+
+```r
+hindcast <- fwiGrid(multigrid = multigrid_hind, mask = mask)
 ```
+
+
+### Adjusting the fire season
+
+As indicated in the paper, a spin-up period of 1 month is used to calculate FWI. Now, it is time to remove this first month (May), to retain the data for the fire season (JJAS). This can be done using the `subsetGrid` function from `downscaleR`, allowing flexible grid subsetting along selected dimensions:
+
+
+
+
+
+
+
+
+
 
 ## Bias Correction
 

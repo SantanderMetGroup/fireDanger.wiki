@@ -35,8 +35,8 @@ dataset <- "CFSv2_seasonal"
 season <- 5:9
 leadMonth <- 0
 years <- 1983:2009
-latLim <- c(35, 43)
-lonLim <- c(15, 30)
+latLim <- c(35, 47)
+lonLim <- c(-10, 30)
 members <- 1:10
 ```
 
@@ -144,9 +144,10 @@ In this example, the CFSv2 model mask has been prepared in the grid format. It c
 load(url("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda"), verbose = TRUE)
 ``` 
 
-The object `mask` is passed to the argument of the same name:
+The object `mask` is passed to the argument of the same name after interpolation, to ensure the spatial consistency:
 
 ```r
+mask <- interpGrid(mask, getGrid(multigrid_hind))
 hindcast <- fwiGrid(multigrid = multigrid_hind, mask = mask)
 ```
 

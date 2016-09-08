@@ -256,47 +256,39 @@ library(easyVerification)
 skill <- veriApply("EnsRocss",
                        fcst = fwimean_hind_detrend$Data,
                        obs = fwimean_obs_detrend$Data,
-                       prob = c(1/3,2/3),
+                       prob = 2/3,
                        ensdim = 1,
                        tdim = 2,
                        parallel = FALSE,
                        na.rm = T)
 
-cat1 <- easyVeri2grid(easyVeri.mat = skill$cat1,
+
+upper.tercile <- easyVeri2grid(easyVeri.mat = skill$cat2,
                               obs.grid = fwimean_obs_detrend,
                               verifun = "EnsRocss")
-cat2 <- easyVeri2grid(easyVeri.mat = skill$cat2,
-                              obs.grid = fwimean_obs_detrend,
-                              verifun = "EnsRocss")
-cat3 <- easyVeri2grid(easyVeri.mat = skill$cat3,
-                              obs.grid = fwimean_obs_detrend,
-                              verifun = "EnsRocss")
+
 
 ```
 
 ```r
-cats <- makeMultiGrid(cat1, cat2, cat3)
+
 lons <- rep(fwimean_hind_detrend$xyCoords$x, each = length(fwimean_hind_detrend$xyCoords$y))
 lats <- rep(fwimean_hind_detrend$xyCoords$y, length(fwimean_hind_detrend$xyCoords$x))
 
-sigs <- list()
-for(i in 1:3){
-sig.i <-  skill[[i]] > skill[[i+3]]*qnorm(0.95)
+sig.i <-  skill$cat2 > skill$cat2.sigma*qnorm(0.95)
 sig.points <- sp::SpatialPoints(na.omit(cbind(lons[sig.i], lats[sig.i])))
-sigs[[i]] <- list("sp.points", sig.points, pch = 21, which = i)
-}
+sig <- list("sp.points", sig.points, pch = 21, which = 1)
 
-plotClimatology(cats,
+
+plotClimatology(upper.tercile,
                 backdrop.theme = "countries",
                 names.attr = c("cat1", "cat2", "cat3"),
                 main = "ROCSS",
-                layout = c(1,3),
                 col.regions = cm.colors(21),
-                sp.layout = sigs)
-
+                sp.layout = list(sig))
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill.upper.png)
 
 
 ### Tercile validation

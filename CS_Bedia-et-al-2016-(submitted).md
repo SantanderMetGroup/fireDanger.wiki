@@ -322,7 +322,7 @@ plotClimatology(upper.tercile,
 fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(39,40), lonLim = c(20,22))
 fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(39,40), lonLim = c(20,22))
 
-tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, color.pal = "reds")
+tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, color.pal = "ypb")
 ```
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercile.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/TERCILE.png)
 

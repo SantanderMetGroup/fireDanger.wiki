@@ -205,7 +205,7 @@ fwimean_obs <- aggregateGrid(obsJJAS, aggr.y = list(FUN = mean, na.rm = TRUE))
 plotClimatology(climatology(fwimean_obs), backdrop.theme = "coastline")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_obs_a.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_obs.png)
 
 
 The same procedure is applied to the hindcast:
@@ -215,10 +215,13 @@ fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRU
 ```
 
 ```r
-plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline")
+library(RColorBrewer)
+fwi.colors <- colorRampPalette(c(rev(brewer.pal(9, "YlGnBu")[3:5]), brewer.pal(9, "YlOrRd")[3:9]))
+
+plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline", col.regions = fwi.colors)
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_hind.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_hindcast.png)
 
 
 Other common FWI climatologies are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):
@@ -277,18 +280,19 @@ lats <- rep(fwimean_hind_detrend$xyCoords$y, length(fwimean_hind_detrend$xyCoord
 
 sig.i <-  skill$cat2 > skill$cat2.sigma*qnorm(0.95)
 sig.points <- sp::SpatialPoints(na.omit(cbind(lons[sig.i], lats[sig.i])))
-sig <- list("sp.points", sig.points, pch = 21, which = 1)
+sig <- list("sp.points", sig.points, pch = 21, col = "black", which = 1)
 
 
+ms.colors <- colorRampPalette(c("blue", "grey90", "brown"))
 plotClimatology(upper.tercile,
                 backdrop.theme = "countries",
                 names.attr = c("cat1", "cat2", "cat3"),
                 main = "ROCSS",
-                col.regions = cm.colors(21),
+                col.regions = ms.colors,
                 sp.layout = list(sig))
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rocss.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/ROCSS.png)
 
 
 ### Tercile validation

@@ -205,7 +205,7 @@ fwimean_obs <- aggregateGrid(obsJJAS, aggr.y = list(FUN = mean, na.rm = TRUE))
 plotClimatology(climatology(fwimean_obs), backdrop.theme = "coastline")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_obs.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_obs_b.png)
 
 
 The same procedure is applied to the hindcast:

@@ -166,12 +166,49 @@ As indicated in the paper, a spin-up period of 1 month is used to calculate FWI.
 
 
 
+```r
+hindcastJJAS <- subsetGrid(hindcast, season = 6:9)
+obsJJAS <- subsetGrid(obs, season = 6:9)
+
+```
+
+```r
+obsJJAS <- interpGrid(obsJJAS, getGrid(hindcastJJAS))
+```
+
+```r
+library(RColorBrewer)
+fwi.colors <- colorRampPalette(c(rev(brewer.pal(9, "YlGnBu")[3:5]), brewer.pal(9, "YlOrRd")[3:9]))
+
+plotClimatology(climatology(obsJJAS), 
+                backdrop.theme = "coastline", 
+                col.regions = fwi.colors,
+                main = "WFDEI FWImean")
+```
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/obs.png)
+
+```r
+plotClimatology(climatology(hindcastJJAS), 
+                backdrop.theme = "coastline", 
+                col.regions = fwi.colors,
+                main = "WFDEI FWImean")
+```
+
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/hind.png)
 
 
-
-
-
-
+```r
+hindcast_aggr <- aggregateGrid(hindcastJJAS, aggr.mem = list(FUN = mean))
+bias <- hindcast_aggr
+bias$Data <- hindcast_aggr$Data - obsJJAS$Data
+bias.colors <- colorRampPalette(c("blue", "white", "red"))
+plotClimatology(climatology(bias), 
+                backdrop.theme = "coastline", 
+                col.regions = bias.colors, 
+                at = seq(-20,20,2),
+                main = "CFS mean bias")
+```
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/BIAS.png)
 
 ## Bias Correction
 
@@ -201,27 +238,11 @@ fwimean_obs <- aggregateGrid(obsJJAS, aggr.y = list(FUN = mean, na.rm = TRUE))
 
 ```
 
-```r
-plotClimatology(climatology(fwimean_obs), backdrop.theme = "coastline")
-```
-
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_obs_b.png)
-
-
 The same procedure is applied to the hindcast:
 
 ```r
 fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRUE))
 ```
-
-```r
-library(RColorBrewer)
-fwi.colors <- colorRampPalette(c(rev(brewer.pal(9, "YlGnBu")[3:5]), brewer.pal(9, "YlOrRd")[3:9]))
-
-plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline", col.regions = fwi.colors)
-```
-
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_hindcast.png)
 
 
 Other common FWI climatologies are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):

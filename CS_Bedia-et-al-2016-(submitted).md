@@ -184,7 +184,7 @@ library(downscaleR)
 ### Empirical quantile mapping approach:
 
 ```r
-hindcast_bc <- biasCorrection(y = obs, x = hindcast, newdata = hindcast, method = "eqm")
+hindcast_bc <- biasCorrection(y = obsJJAS, x = hindcastJJAS, newdata = hindcast, method = "eqm")
 ```
 
 
@@ -197,43 +197,15 @@ Climatologies are easily calculated by means of function `aggregateGrid` (packag
 fwimean is the seasonal mean value. 
 
 ```r
-fwimean_obs <- aggregateGrid(obs, aggr.y = list(FUN = mean, na.rm = TRUE))
-str(fwimean_obs)
+fwimean_obs <- aggregateGrid(obsJJAS, aggr.y = list(FUN = mean, na.rm = TRUE))
 
-## List of 4
-##  $ Variable:List of 2
-##   ..$ varName: chr "fwi"
-##   ..$ level  : NULL
-##   ..- attr(*, "use_dictionary")= logi FALSE
-##   ..- attr(*, "description")= chr "Fire Weather Index"
-##   ..- attr(*, "units")= chr "none"
-##   ..- attr(*, "longname")= chr "Fire Weather Index"
-##   ..- attr(*, "daily_agg_cellfun")= chr "none"
-##   ..- attr(*, "monthly_agg_cellfun")= chr "none"
-##   ..- attr(*, "verification_time")= chr "DD"
-##   ..- attr(*, "annual_agg_cellfun")=function (x, ...)  
-##  $ Data    : num [1:27, 1:31, 1:41] 63.9 65.3 64.2 64 69.4 ...
-##   ..- attr(*, "dimensions")= chr [1:3] "time" "lat" "lon"
-##  $ xyCoords:List of 2
-##   ..$ x: num [1:41] 10.2 10.8 11.2 11.8 12.2 ...
-##   ..$ y: num [1:31] 30.2 30.8 31.2 31.8 32.2 ...
-##   ..- attr(*, "projection")= chr "+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs +towgs84=0,0,0"
-##  $ Dates   :List of 2
-##   ..$ start: chr [1:27(1d)] "1983-06-01 12:00:00 GMT" "1984-06-01 12:00:00 GMT" "1985-06-01 12:00:00 GMT" 
-## "1986-06-01 12:00:00 GMT" ...
-##   ..$ end  : chr [1:27(1d)] "1983-09-30 12:00:00 GMT" "1984-09-30 12:00:00 GMT" "1985-09-30 12:00:00 GMT" 
-## "1986-09-30 12:00:00 GMT" ...
-##   ..- attr(*, "season")= num [1:4] 6 7 8 9
-##  - attr(*, "dataset")= chr "WFDEI"
-##  - attr(*, "source")= chr "ECOMS User Data Gateway"
-##  - attr(*, "URL")= chr "<http://meteo.unican.es/trac/wiki/udg/ecoms>"
 ```
 
 ```r
 plotClimatology(climatology(fwimean_obs), backdrop.theme = "coastline")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimeanObs.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_obs.png)
 
 
 The same procedure is applied to the hindcast:
@@ -246,7 +218,7 @@ fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRU
 plotClimatology(climatology(fwimean_hind), backdrop.theme = "coastline")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimeanHind.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/fwimean_hind.png)
 
 
 Other common FWI climatologies are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):
@@ -275,12 +247,12 @@ Before calculating the skill, we need to correct the trend in the data with func
 ```r
 fwimean_obs_detrend <- detrendGrid(fwimean_obs)
 fwimean_hind_detrend <- detrendGrid(fwimean_hind)
-fwimean_obs_detrend <- interpGrid(fwimean_obs_detrend, getGrid(fwimean_hind_detrend))
 ```
 
 ### ROC Skill Score
 
 ```r
+library(easyVerification)
 skill <- veriApply("EnsRocss",
                        fcst = fwimean_hind_detrend$Data,
                        obs = fwimean_obs_detrend$Data,

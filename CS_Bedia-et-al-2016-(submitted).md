@@ -37,7 +37,7 @@ leadMonth <- 0
 years <- 1983:2009
 latLim <- c(35, 47)
 lonLim <- c(-10, 30)
-members <- 1:10
+members <- 1:15
 ```
 
 Note that in order to reproduce the paper results (based on System 4), the argument dataset should be set to `dataset = "System4_seasonal_15"`, leaving the rest of commands and instructions unchanged (also, note that in this case we are loading just 10 members, instead of 15 as considered in the paper). Thus, the `loadeR.ECOMS` package has been conceived as "user-transparent", in the sense that the users do not need to worry about the technical complexities regarding member definition (see e.g. [how CFS-v2 members have been defined](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/datasets/CFSv2)) and/or the different variable naming and units. In addition, the `aggr.d` argument allows to perform time aggregation of sub-daily variables on-the-fly, as required for daily accumulated precipitation. For instantaneous variables, the argument `time` would be set to the corresponding verification time. This ensures the maximum reproducibility of the results, that may be altered to some extent depending on the various aggregation options.
@@ -71,6 +71,14 @@ W <- loadECOMS(dataset, var = "wss", members = members,
                season = season, years = years, leadMonth = leadMonth,
                time = "DD", aggr.d = "mean")
 ```
+
+The loaded grids are easily visualized with function `plotClimatology` and `climatology` from package `downscaleR`. For example:
+
+```r
+library(downscaleR)
+plotClimatology(climatology(Tm), backdrop.theme = "coastline")
+```
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/Tm_hind.png)
 
 Note that neither relative humidity (`hurs`), nor wind speed (`wss`) are original variables produced by the CFSv2 model (see the table of [available variables](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/catalog)). These variables are computed on-the-fly by the `loadeR.ECOMS` R interface, greatly facilitating data processing to the user. 
 

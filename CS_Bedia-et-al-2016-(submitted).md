@@ -160,7 +160,7 @@ hindcast <- fwiGrid(multigrid = multigrid_hind, mask = mask)
 ```
 
 
-### Adjusting the fire season
+### Adjusting the fire season and the spatial grid
 
 As indicated in the paper, a spin-up period of 1 month is used to calculate FWI. Now, it is time to remove this first month (May), to retain the data for the fire season (JJAS). This can be done using the `subsetGrid` function from `downscaleR`, allowing flexible grid subsetting along selected dimensions:
 

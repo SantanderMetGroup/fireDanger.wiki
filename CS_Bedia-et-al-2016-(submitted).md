@@ -288,7 +288,7 @@ plotClimatology(upper.tercile,
                 sp.layout = list(sig))
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/ROCSS.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rocss.png)
 
 
 ### Tercile validation

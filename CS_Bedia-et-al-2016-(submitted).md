@@ -274,20 +274,29 @@ cat3 <- easyVeri2grid(easyVeri.mat = skill$cat3,
 
 ```
 
-Function `fwiSkill` in `fireDanger` does the procedure above in a single step and stores each tercile in the same object:
-
 ```r
-fwimean_skill <- fwiSkill(obs = fwimean_obs, 
-                     fcst = fwimean_hind_detrend, 
-                     verifun = "EnsRocss",
-                     prob = c(1/3, 2/3))
-```
-We can plot the output using `plotFwiSkill`. The resulting figure will give a plot for each tercile:
-```r
-plotFwiSkill(fwimean_skill)
+cats <- makeMultiGrid(cat1, cat2, cat3)
+lons <- rep(fwimean_hind_detrend$xyCoords$x, each = length(fwimean_hind_detrend$xyCoords$y))
+lats <- rep(fwimean_hind_detrend$xyCoords$y, length(fwimean_hind_detrend$xyCoords$x))
+
+sigs <- list()
+for(i in 1:3){
+sig.i <-  skill[[i]] > skill[[i+3]]*qnorm(0.95)
+sig.points <- sp::SpatialPoints(na.omit(cbind(lons[sig.i], lats[sig.i])))
+sigs[[i]] <- list("sp.points", sig.points, pch = 21, which = i)
+}
+
+plotClimatology(cats,
+                backdrop.theme = "countries",
+                names.attr = c("cat1", "cat2", "cat3"),
+                main = "ROCSS",
+                layout = c(1,3),
+                col.regions = cm.colors(21),
+                sp.layout = sigs)
+
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill2.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/skill.png)
 
 
 ### Tercile validation

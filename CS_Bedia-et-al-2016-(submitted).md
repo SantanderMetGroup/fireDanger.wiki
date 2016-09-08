@@ -183,7 +183,7 @@ fwi.colors <- colorRampPalette(c(rev(brewer.pal(9, "YlGnBu")[3:5]), brewer.pal(9
 plotClimatology(climatology(obsJJAS), 
                 backdrop.theme = "coastline", 
                 col.regions = fwi.colors,
-                main = "WFDEI FWImean")
+                main = "WFDEI FWI")
 ```
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/obs.png)
 
@@ -191,7 +191,7 @@ plotClimatology(climatology(obsJJAS),
 plotClimatology(climatology(hindcastJJAS), 
                 backdrop.theme = "coastline", 
                 col.regions = fwi.colors,
-                main = "WFDEI FWImean")
+                main = "CFS FWI")
 ```
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/hind.png)

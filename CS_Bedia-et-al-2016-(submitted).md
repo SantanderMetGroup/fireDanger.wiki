@@ -1,5 +1,13 @@
 
-This is a worked example that reproduces the steps followed in Bedia _et al._ 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR` and `easyVerification` have also been used for data loading, data manipulation, bias correction and verification. 
+This is a worked example that reproduces the steps followed in Bedia _et al._ 2016 through the use of R-package `fireDanger`, that contains the functionalities for computing the Fire Weather Index (FWI). Packages `loadeR.ECOMS`, `downscaleR`, `visualizeR` and `easyVerification` have also been used for data loading, data manipulation, bias correction and verification. 
+
+```r
+library(fireDanger)
+library(loadeR.ECOMS)
+library(dowscaleR)
+library(visualizeR)
+library(easyVerification)
+```
 
 ## Accessing the User Data Gateway (UDG)
 
@@ -72,10 +80,9 @@ W <- loadECOMS(dataset, var = "wss", members = members,
                time = "DD", aggr.d = "mean")
 ```
 
-The loaded grids are easily visualized with function `plotClimatology` and `climatology` from package `downscaleR`. For example:
+The loaded grids are easily visualized with function `plotClimatology` and `climatology`. For example:
 
 ```r
-library(downscaleR)
 plotClimatology(climatology(Tm), backdrop.theme = "coastline")
 ```
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/Tm_hind.png)
@@ -197,13 +204,14 @@ plotClimatology(climatology(hindcastJJAS),
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/hind.png)
 
-To calculate the mean CFS bias with respect to WFDEI we will perform the multi-member mean of the forecast with function `aggregateGrid`. Then we will interpolate the observed FWI to the CFS's grid, to operate on the same spatial data, enabling the bias calculation. This is easily done with functions `interpGrid` and `getGrid`. The bias is assigned to a new grid object ("bias"). 
+To calculate the mean CFS bias with respect to WFDEI we will perform the multi-member mean of the forecast with function `aggregateGrid`. Then, we will interpolate the observed FWI to the CFS's grid, to operate on the same spatial data, enabling the bias calculation. This is easily done with functions `interpGrid` and `getGrid`. The bias is assigned to a new grid object ("bias"). 
 
 
 ```r
 hindcast_aggr <- aggregateGrid(hindcastJJAS, aggr.mem = list(FUN = mean))
 bias <- hindcast_aggr
-bias$Data <- hindcast_aggr$Data - obsJJAS$Data
+obsJJAS_int <- interpGrid(grid = obsJJAS, new.coordinates = getGrid(hindcast_aggr))
+bias$Data <- hindcast_aggr$Data - obsJJAS_int$Data
 ```
 The mean bias can be visualized applying funcions `plotClimatology` and `climatology`. The last will compute the mean of the time-period by default.
 
@@ -224,9 +232,6 @@ plotClimatology(climatology(bias),
 
 In the `downscaleR` package, the user can find the standard bias correction techniques used in the literature (scaling factors and quantile mapping) as well as other recently published extensions of these techniques (e.g. the multi-variable bias-correction ISI-MIP method, Hempel et al. 2013). The bias correction methods implemented in `downscaleR` are included in the functions `biasCorrection` and  `isimip`. For more information, visit the [wiki of downscaleR](https://github.com/SantanderMetGroup/downscaleR/wiki).
 
-```r
-library(downscaleR)
-```
 
 ### Empirical quantile mapping approach:
 
@@ -237,7 +242,7 @@ hindcast_bc <- biasCorrection(y = obsJJAS, x = hindcastJJAS, newdata = hindcastJ
 
 ## Calculating FWI climatologies
 
-Climatologies are easily calculated by means of function `aggregateGrid` (package `downscaleR`). Here, data is annually aggregated by the desired aggregation function.
+Climatologies are easily calculated by means of function `aggregateGrid`. Here, data is annually aggregated by the desired aggregation function.
 
 ### fwimean
 
@@ -273,7 +278,7 @@ In the following we will use only the fwimean climatology.
 
 ## Forecast verification
 
-To compute different scores that give a measure of the skill of the forecast we use function `veriApply` from package `easyVerification`. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss").
+To compute different scores that give a measure of the skill of the forecast we use function `veriApply`. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss").
 
 Before calculating the skill, we need to correct the trend in the data with function `detrendGrid`.
 
@@ -285,11 +290,10 @@ fwimean_hind_detrend <- detrendGrid(fwimean_hind)
 
 ### ROC Skill Score
 
-The tercile-based probabilistic approach described in the manuscript (sec. 2.5.1. ROC Skill Score) is applied by means of function `veriApply` (package `easyVerification`). In this case we will extract the ROC Skill score of the upper-tercile. Thus, the threshold is set in 2/3 (argument `prob`) that will classify the FWI into two categories  (i.e. above-normal and the rest). If three categorizations are preferred a vector of two thresholds is passed to argument `prob` (`prob = c(1/3, 2/3)`) obtaining the categories described in the manuscript (i.e. normal, below-normal
+The tercile-based probabilistic approach described in the manuscript (sec. 2.5.1. ROC Skill Score) is applied by means of function `veriApply`. In this case we will extract the ROC Skill score of the upper-tercile. Thus, the threshold is set in 2/3 (argument `prob`) that will classify the FWI into two categories  (i.e. above-normal and the rest). If three categorizations are preferred a vector of two thresholds is passed to argument `prob` (`prob = c(1/3, 2/3)`) obtaining the categories described in the manuscript (i.e. normal, below-normal
 or above-normal).
 
 ```r
-library(easyVerification)
 skill <- veriApply("EnsRocss",
                        fcst = fwimean_hind_detrend$Data,
                        obs = fwimean_obs_detrend$Data,
@@ -334,7 +338,7 @@ plotClimatology(upper.tercile,
 
 ### Tercile validation
 
-The tercile validation plot is obtained by function `tercileValidation` (package `downscaleR`). Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.
+The tercile validation plot is obtained by function `tercileValidation`. Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.
 
 ```r
 fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(39,40), lonLim = c(20,22))

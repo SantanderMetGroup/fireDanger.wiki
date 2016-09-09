@@ -132,6 +132,12 @@ And multigrid creation:
 multigrid_obs <- makeMultiGrid(Tm.obs, H.obs, r.obs, W.obs)
 ```
 
+We will interpolate the observed FWI to the CFS's grid, to operate on the same spatial data in the following. This is easily done with functions `interpGrid` and `getGrid` from package `downscaleR`.
+
+```r
+multigrid_obs <- interpGrid(grid = multigrid_obs, new.coordinates = getGrid(multigrid_hind))
+```
+
 ## FWI calculation
 
 The function `fwiGrid` in package `fireDanger` is a wrapper of function `fwi` in the same package, that handles in a convenient way the model data structures ("grids") provided by the `loadeR` and `loadeR.ECOMS` packages. It operates on either ordinary grids (e.g. gridded observations, reanalysis...) or multi-member grids, as it is the case of seasonal forecast datasets. In the latter, FWI is computed member by member independently. The output is a grid containing the FWI, as well as all the metadata (dates, attributes etc.). 
@@ -160,7 +166,7 @@ hindcast <- fwiGrid(multigrid = multigrid_hind, mask = mask)
 ```
 
 
-### Adjusting the fire season and the spatial grid
+### Adjusting the fire season 
 
 As indicated in the paper, a spin-up period of 1 month is used to calculate FWI. Now, it is time to remove this first month (May), to retain the data for the fire season (JJAS). This can be done using the `subsetGrid` function from `downscaleR`, allowing flexible grid subsetting along selected dimensions:
 
@@ -171,11 +177,7 @@ hindcastJJAS <- subsetGrid(hindcast, season = 6:9)
 obsJJAS <- subsetGrid(obs, season = 6:9)
 
 ```
-We will also interpolate the observed FWI to the CFS's grid, to operate on the same spatial data in the following. This is easily done with functions `interpGrid` and `getGrid` from package `downscaleR`.
 
-```r
-obsJJAS <- interpGrid(obsJJAS, getGrid(hindcastJJAS))
-```
 The mean FWI of the considered period (1983-2007) is mapped next, for the observation data,
 ```r
 library(RColorBrewer)

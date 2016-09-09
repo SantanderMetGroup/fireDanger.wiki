@@ -26,7 +26,7 @@ loginUDG(username = "myuser", password = "mypassword")
 
 
 
-Next we are loading the variables needed for computing the FWI with function `loadECOMS`. For the sake of brevity, we will consider a smaller spatio-temporal domain studied in the paper. In this case, we will develop the example using the NCEP's CFS-v2 hindcast instead of ECMWF System4, as the former is a public product, while System4 has restricted access, thus ensuring the maximum reachability of this tutorial. In addition,  we will focus on a  window centred on the region exhibiting more skill and we will load a 27-year period (1983-2009; the available hindcast period for CFS-v2).
+Next we are loading the variables needed for computing the FWI with function `loadECOMS`. For the sake of brevity, we will consider a smaller spatio-temporal domain studied in the paper. In this case, we will develop the example using the NCEP's CFS-v2 hindcast instead of ECMWF System4, as the former is a public product, while System4 has restricted access, thus ensuring the maximum reachability of this tutorial. We will load a 27-year period (1983-2009; the available hindcast period for CFS-v2).
 
 A few arguments are used to unequivocally define the seasonal forecast request (type `?load.ECOMS` for details):
 
@@ -40,13 +40,13 @@ lonLim <- c(-10, 30)
 members <- 1:15
 ```
 
-Note that in order to reproduce the paper results (based on System 4), the argument dataset should be set to `dataset = "System4_seasonal_15"`, leaving the rest of commands and instructions unchanged (also, note that in this case we are loading just 10 members, instead of 15 as considered in the paper). Thus, the `loadeR.ECOMS` package has been conceived as "user-transparent", in the sense that the users do not need to worry about the technical complexities regarding member definition (see e.g. [how CFS-v2 members have been defined](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/datasets/CFSv2)) and/or the different variable naming and units. In addition, the `aggr.d` argument allows to perform time aggregation of sub-daily variables on-the-fly, as required for daily accumulated precipitation. For instantaneous variables, the argument `time` would be set to the corresponding verification time. This ensures the maximum reproducibility of the results, that may be altered to some extent depending on the various aggregation options.
+Note that in order to reproduce the paper results (based on System 4), the argument dataset should be set to `dataset = "System4_seasonal_15"`, leaving the rest of commands and instructions unchanged. Thus, the `loadeR.ECOMS` package has been conceived as "user-transparent", in the sense that the users do not need to worry about the technical complexities regarding member definition (see e.g. [how CFS-v2 members have been defined](http://meteo.unican.es/trac/wiki/udg/ecoms/dataserver/datasets/CFSv2)) and/or the different variable naming and units. In addition, the `aggr.d` argument allows to perform time aggregation of sub-daily variables on-the-fly, as required for daily accumulated precipitation. For instantaneous variables, the argument `time` would be set to the corresponding verification time. This ensures the maximum reproducibility of the results, that may be altered to some extent depending on the various aggregation options.
 
 In this example, we will use aggregated data to illustrate this capability. This would be the proxy-based approach for the calculation of FWI used for the generation of the state-of-the-art future FWI projections for Europe (Bedia et al 2014).
 
 The argument `leadMonth` indicates the initialization time of the predictions. This argument and the argument `season` (in months, from 1 to 12), unequivocally define the initialization time and the corresponding verification times to be chosen. In addition, the argument `years` indicates the whole analysis period. So, in this particular case, we are loading the May initialization (`leadMonth = 0` and `season = 5:9`), since the starting day (1 May) until the end of the target season (30 September). Note that the fire season considered in the paper is June-September (JJAS), but the predictions for May are also considered in order to compute FWI a few weeks before the start of the season as a spin-up period for FWI stabilization (see Sec. 2.1 in the paper).
 
-Finally, the arguments `lonLim` and `latLim` provide the longitudinal and latitudinal boundaries of the spatial domain, while the argument `members` indicates the number of ensemble members to be considered (10 in this case). 
+Finally, the arguments `lonLim` and `latLim` provide the longitudinal and latitudinal boundaries of the spatial domain, while the argument `members` indicates the number of ensemble members to be considered. 
 
 
 ```r
@@ -171,11 +171,12 @@ hindcastJJAS <- subsetGrid(hindcast, season = 6:9)
 obsJJAS <- subsetGrid(obs, season = 6:9)
 
 ```
+We will also interpolate the observed FWI to the CFS's grid, to operate on the same spatial data in the following. This is easily done with functions `interpGrid` and `getGrid` from package `downscaleR`.
 
 ```r
 obsJJAS <- interpGrid(obsJJAS, getGrid(hindcastJJAS))
 ```
-
+The mean FWI of the considered period (1983-2007) is mapped next, for the observation data,
 ```r
 library(RColorBrewer)
 fwi.colors <- colorRampPalette(c(rev(brewer.pal(9, "YlGnBu")[3:5]), brewer.pal(9, "YlOrRd")[3:9]))
@@ -187,6 +188,8 @@ plotClimatology(climatology(obsJJAS),
 ```
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/obs.png)
 
+and the forecast data.
+
 ```r
 plotClimatology(climatology(hindcastJJAS), 
                 backdrop.theme = "coastline", 
@@ -196,6 +199,13 @@ plotClimatology(climatology(hindcastJJAS),
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/hind.png)
 
+
+
+
+## Bias Correction
+
+Before assesing the skill, the inherent bias in CFS predictions needs to be removed.
+The mean CFS bias with respect to WFDEI can be visualized in the following way.
 
 ```r
 hindcast_aggr <- aggregateGrid(hindcastJJAS, aggr.mem = list(FUN = mean))
@@ -209,8 +219,6 @@ plotClimatology(climatology(bias),
                 main = "CFS mean bias")
 ```
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/BIAS.png)
-
-## Bias Correction
 
 In the `downscaleR` package, the user can find the standard bias correction techniques used in the literature (scaling factors and quantile mapping) as well as other recently published extensions of these techniques (e.g. the multi-variable bias-correction ISI-MIP method, Hempel et al. 2013). The bias correction methods implemented in `downscaleR` are included in the functions `biasCorrection` and  `isimip`. For more information, visit the [wiki of downscaleR](https://github.com/SantanderMetGroup/downscaleR/wiki).
 
@@ -265,7 +273,7 @@ In the following we will use only the fwimean climatology.
 
 To compute different scores that give a measure of the skill of the forecast we use function `veriApply` from package `easyVerification`. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss").
 
-Before calculating the skill, we need to correct the trend in the data with function `detrendGrid`. We also need to interpolate the observations to the same grid as CFS's. This is easily done with functions `interpGrid` and `getGrid` from package `downscaleR`.
+Before calculating the skill, we need to correct the trend in the data with function `detrendGrid`.
 
 
 ```r
@@ -274,6 +282,9 @@ fwimean_hind_detrend <- detrendGrid(fwimean_hind)
 ```
 
 ### ROC Skill Score
+
+The tercile-based probabilistic approach described in the manuscript (sec. 2.5.1. ROC Skill Score) is applied by means of function `veriApply` (package `easyVerification`). In this case we will extract the ROC Skill score of the upper-tercile. Thus, the threshold is set in 2/3 (argument `prob`) that will classify the FWI into two categories  (i.e. above-normal and the rest). If three categorizations are preferred a vector of two thresholds is passed to argument `prob` (`prob = c(1/3, 2/3)`) obtaining the categories described in the manuscript (i.e. normal, below-normal
+or above-normal).
 
 ```r
 library(easyVerification)
@@ -293,6 +304,9 @@ upper.tercile <- easyVeri2grid(easyVeri.mat = skill$cat2,
 
 
 ```
+
+Note that `skill$cat2` corresponds to the second category, this is the upper-tercile (above-normal).
+The skill map, as those corresponding to figure 3 in the manuscript, is obtained by extracting the significant points and mapping them together with the skill, for which `plotClimatology` function is also used.
 
 ```r
 

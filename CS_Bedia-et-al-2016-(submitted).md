@@ -256,7 +256,10 @@ fwimean_obs <- aggregateGrid(obsJJAS, aggr.y = list(FUN = mean, na.rm = TRUE))
 The same procedure is applied to the hindcast:
 
 ```r
+#bias corrected data
 fwimean_hind <- aggregateGrid(hindcast_bc, aggr.y = list(FUN = mean, na.rm = TRUE))
+#raw data
+fwimean_hind_raw <- aggregateGrid(hindcast, aggr.y = list(FUN = mean, na.rm = TRUE))
 ```
 
 
@@ -278,10 +281,9 @@ In the following we will use only the fwimean climatology.
 
 ## Forecast verification
 
-To compute different scores that give a measure of the skill of the forecast we use function `veriApply`. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss").
+To compute different scores that give a measure of the skill of the forecast we use function `veriApply`. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss"). In the manuscript, the bias-corrected and the raw FWI of the forecasts are validated (objects `fwimean_hind` and `fwimean_hind_raw` in this tutorial). For brevity, we will only consider the bias-corrected data in the following, this is, object `fwimean_hind`.
 
 Before calculating the skill, we need to correct the trend in the data with function `detrendGrid`.
-
 
 ```r
 fwimean_obs_detrend <- detrendGrid(fwimean_obs)

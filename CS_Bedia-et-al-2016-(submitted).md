@@ -332,6 +332,8 @@ plotClimatology(upper.tercile,
 
 ### Tercile validation
 
+The tercile validation plot is obtained by function `tercileValidation` (package `downscaleR`). Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.
+
 ```r
 fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(39,40), lonLim = c(20,22))
 fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(39,40), lonLim = c(20,22))

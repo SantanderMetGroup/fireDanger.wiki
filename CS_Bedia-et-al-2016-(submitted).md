@@ -132,11 +132,7 @@ And multigrid creation:
 multigrid_obs <- makeMultiGrid(Tm.obs, H.obs, r.obs, W.obs)
 ```
 
-We will interpolate the observed FWI to the CFS's grid, to operate on the same spatial data in the following. This is easily done with functions `interpGrid` and `getGrid` from package `downscaleR`.
 
-```r
-multigrid_obs <- interpGrid(grid = multigrid_obs, new.coordinates = getGrid(multigrid_hind))
-```
 
 ## FWI calculation
 
@@ -201,18 +197,19 @@ plotClimatology(climatology(hindcastJJAS),
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/hind.png)
 
+To calculate the mean CFS bias with respect to WFDEI we will perform the multi-member mean of the forecast with function `aggregateGrid`. Then we will interpolate the observed FWI to the CFS's grid, to operate on the same spatial data, enabling the bias calculation. This is easily done with functions `interpGrid` and `getGrid`. The bias is assigned to a new grid object ("bias"). 
 
-
-
-## Bias Correction
-
-Before assesing the skill, the inherent bias in CFS predictions needs to be removed.
-The mean CFS bias with respect to WFDEI can be visualized in the following way.
 
 ```r
 hindcast_aggr <- aggregateGrid(hindcastJJAS, aggr.mem = list(FUN = mean))
 bias <- hindcast_aggr
 bias$Data <- hindcast_aggr$Data - obsJJAS$Data
+```
+The mean bias can be visualized applying funcions `plotClimatology` and `climatology`. The last will compute the mean of the time-period by default.
+
+
+```r
+
 bias.colors <- colorRampPalette(c("blue", "white", "red"))
 plotClimatology(climatology(bias), 
                 backdrop.theme = "coastline", 
@@ -221,6 +218,9 @@ plotClimatology(climatology(bias),
                 main = "CFS mean bias")
 ```
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/BIAS.png)
+
+## Bias Correction
+
 
 In the `downscaleR` package, the user can find the standard bias correction techniques used in the literature (scaling factors and quantile mapping) as well as other recently published extensions of these techniques (e.g. the multi-variable bias-correction ISI-MIP method, Hempel et al. 2013). The bias correction methods implemented in `downscaleR` are included in the functions `biasCorrection` and  `isimip`. For more information, visit the [wiki of downscaleR](https://github.com/SantanderMetGroup/downscaleR/wiki).
 

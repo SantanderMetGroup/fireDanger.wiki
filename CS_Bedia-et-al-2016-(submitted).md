@@ -229,7 +229,7 @@ library(downscaleR)
 ### Empirical quantile mapping approach:
 
 ```r
-hindcast_bc <- biasCorrection(y = obsJJAS, x = hindcastJJAS, newdata = hindcast, method = "eqm")
+hindcast_bc <- biasCorrection(y = obsJJAS, x = hindcastJJAS, newdata = hindcastJJAS, method = "eqm")
 ```
 
 

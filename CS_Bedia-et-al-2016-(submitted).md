@@ -349,7 +349,7 @@ plotClimatology(climatology(fwimean_obs_sub), backdrop.theme = "countries", col.
 
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/Egeo_small.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/EGEO.png)
 
 
 The tercile validation plot is obtained by function `tercileValidation`. Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.

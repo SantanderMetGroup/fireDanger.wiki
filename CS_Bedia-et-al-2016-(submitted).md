@@ -155,10 +155,10 @@ obs <- fwiGrid(multigrid = multigrid_obs)
 
 ### Seasonal Forecast Hindcast
 
-In this example, the CFSv2 model mask has been prepared in the grid format. It can be loaded from a remote url:
+In this example, the CFSv2 model mask is used to avoid sea surface when computing the FWI. The mask is loaded by requesting the variable "lm" (land mask) in function `loadECOMS`:
 
 ```r
-load(url("http://meteo.unican.es/work/fireDanger/wiki/data/cfs_mask.rda"), verbose = TRUE)
+mask <- loadECOMS(dataset, var = "lm", latLim = latLim, lonLim = lonLim)
 ``` 
 
 The object `mask` is passed to the argument of the same name after interpolation, to ensure the spatial consistency:

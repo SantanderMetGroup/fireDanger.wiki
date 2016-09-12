@@ -4,7 +4,7 @@ This is a worked example that reproduces the steps followed in Bedia _et al._ 20
 ```r
 library(fireDanger)
 library(loadeR.ECOMS)
-library(dowscaleR)
+library(downscaleR)
 library(visualizeR)
 library(easyVerification)
 ```
@@ -191,7 +191,7 @@ plotClimatology(climatology(obsJJAS),
                 col.regions = fwi.colors,
                 main = "WFDEI FWI")
 ```
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/obs.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/obs_fwi.png)
 
 and the forecast data.
 
@@ -202,7 +202,7 @@ plotClimatology(climatology(hindcastJJAS),
                 main = "CFS FWI")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/hind.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/hind_fwi.png)
 
 To calculate the mean CFS bias with respect to WFDEI we will perform the multi-member mean of the forecast with function `aggregateGrid`. Then, we will interpolate the observed FWI to the CFS's grid, to operate on the same spatial data, enabling the bias calculation. This is easily done with functions `interpGrid` and `getGrid`. The bias is assigned to a new grid object ("bias"). 
 
@@ -225,7 +225,7 @@ plotClimatology(climatology(bias),
                 at = seq(-20,20,2),
                 main = "CFS mean bias")
 ```
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/BIAS.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/bias_fwi.png)
 
 ## Bias Correction
 
@@ -293,7 +293,7 @@ fwimean_hind_detrend <- detrendGrid(fwimean_hind)
 ### ROC Skill Score
 
 The tercile-based probabilistic approach described in the manuscript (sec. 2.5.1. ROC Skill Score) is applied by means of function `veriApply`. In this case we will extract the ROC Skill score of the upper-tercile. Thus, the threshold is set in 2/3 (argument `prob`) that will classify the FWI into two categories  (i.e. above-normal and the rest). If three categorizations are preferred a vector of two thresholds is passed to argument `prob` (`prob = c(1/3, 2/3)`) obtaining the categories described in the manuscript (i.e. normal, below-normal
-or above-normal).
+and above-normal).
 
 ```r
 skill <- veriApply("EnsRocss",
@@ -335,7 +335,7 @@ plotClimatology(upper.tercile,
                 sp.layout = list(sig))
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rocss.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rocss_upper.png)
 
 
 ### Tercile validation
@@ -348,5 +348,5 @@ fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(39,40), lonLim = c
 
 tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, color.pal = "ypb")
 ```
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercilebpy.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercile_bpy.png)
 

@@ -292,7 +292,7 @@ fwimean_hind_detrend <- detrendGrid(fwimean_hind)
 
 ### ROC Skill Score
 
-The tercile-based probabilistic approach described in the manuscript (sec. 2.5.1. ROC Skill Score) is applied by means of function `veriApply`. In this case we will extract the ROC Skill score of the upper-tercile. Thus, the threshold is set in 2/3 (argument `prob`) that will classify the FWI into two categories  (i.e. above-normal and the rest). If three categorizations are preferred a vector of two thresholds is passed to argument `prob` (`prob = c(1/3, 2/3)`) obtaining the categories described in the manuscript (i.e. normal, below-normal
+The tercile-based probabilistic approach described in the manuscript (sec. 2.5.1. ROC Skill Score) is applied by means of function `veriApply`. In this case we will extract the ROC Skill score of the upper-tercile, for which the threshold is set in 2/3 (argument `prob`). This way two FWI categories are obained (i.e. above-normal and the rest). If three categorizations are preferred a vector of two thresholds is passed to argument `prob` (`prob = c(1/3, 2/3)`) obtaining the categories described in the manuscript (i.e. normal, below-normal
 and above-normal).
 
 ```r
@@ -339,7 +339,7 @@ plotClimatology(upper.tercile,
 
 
 ### Tercile validation
-In order to gain a better insight into the areas of high skill (sec. 3.3 in the manuscript), next we will spatially subset the data with function `subsetGrid`, to extract a region that encompasses grid boxes over Greece, Bulgaria and
+In order to gain a better insight into the areas of high skill (sec. 3.3 in the manuscript), next we will spatially subset the data with function `subsetGrid`. The extracted region encompasses grid boxes over Greece, Bulgaria and
 Romania.
 
 ```r

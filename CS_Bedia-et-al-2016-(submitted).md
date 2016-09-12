@@ -344,6 +344,8 @@ plotClimatology(upper.tercile,
 ```r
 fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(40,46), lonLim = c(23,26))
 fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(40,46), lonLim = c(23,26))
+plotClimatology(climatology(fwimean_obs_sub), backdrop.theme = "countries", col.regions = fwi.colors)
+
 
 ```
 

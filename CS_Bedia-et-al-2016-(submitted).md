@@ -344,7 +344,10 @@ In order to gain a better insight into the areas of high skill (sec. 3.3 in the 
 ```r
 fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(40,42.5), lonLim = c(24,26.5))
 fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(40,42.5), lonLim = c(24,26.5))
-plotClimatology(climatology(fwimean_obs_sub), backdrop.theme = "countries", col.regions = fwi.colors)
+plotClimatology(climatology(fwimean_obs_sub), 
+                backdrop.theme = "countries", 
+                col.regions = fwi.colors,
+                scales = list(draw = TRUE, x=list(alternating=FALSE,tick.number = 6)))
 
 
 ```

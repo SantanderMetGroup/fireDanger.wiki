@@ -348,7 +348,7 @@ fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(40,46), lonLim = c
 ```
 
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/egeo.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/Egeo.png)
 
 
 The tercile validation plot is obtained by function `tercileValidation`. Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.

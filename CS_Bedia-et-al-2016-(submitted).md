@@ -340,7 +340,6 @@ plotClimatology(upper.tercile,
 
 ### Tercile validation
 
-The tercile validation plot is obtained by function `tercileValidation`. Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.
 
 ```r
 fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(40,46), lonLim = c(23,26))
@@ -351,10 +350,13 @@ fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(40,46), lonLim = c
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/egeo.png)
 
+
+The tercile validation plot is obtained by function `tercileValidation`. Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.
+
 ```r
 
 tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, color.pal = "ypb")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercile.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercileBPY.png)
 

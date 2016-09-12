@@ -326,7 +326,8 @@ sig <- list("sp.points", sig.points, pch = 21, col = "black", which = 1)
 
 
 ms.colors <- colorRampPalette(c("blue", "grey90", "brown"))
-plotClimatology(upper.tercile,
+plotClimatology(upper.tercile, 
+                scales = list(draw = TRUE, x=list(alternating=FALSE,tick.number = 12)),
                 backdrop.theme = "countries",
                 names.attr = c("cat1", "cat2", "cat3"),
                 main = "ROCSS",
@@ -334,22 +335,21 @@ plotClimatology(upper.tercile,
                 sp.layout = list(sig))
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rocss_upper.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rocss_upper_tercile.png)
 
 ### Visualization
 #### Tercile validation
-In order to gain a better insight into the areas of high skill (sec. 3.3 in the manuscript), next we will spatially subset the data with function `subsetGrid`. The extracted region encompasses grid boxes over Greece, Bulgaria and
-Romania.
+In order to gain a better insight into the areas of high skill (sec. 3.3 in the manuscript), next we will spatially subset the data with function `subsetGrid`. The extracted region encompasses grid boxes over Greece and Bulgaria.
 
 ```r
-fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(40,46), lonLim = c(23,26))
-fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(40,46), lonLim = c(23,26))
+fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(40,42.5), lonLim = c(24,26.5))
+fwimean_obs_sub <- subsetGrid(fwimean_obs_detrend, latLim = c(40,42.5), lonLim = c(24,26.5))
 plotClimatology(climatology(fwimean_obs_sub), backdrop.theme = "countries", col.regions = fwi.colors)
 
 
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/Egeo.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/Egeo_small.png)
 
 
 The tercile validation plot is obtained by function `tercileValidation`. Terciles are arranged by rows. Further details for graph interpretation are given in Sec. 2.5.2. of the manuscript.
@@ -359,6 +359,6 @@ The tercile validation plot is obtained by function `tercileValidation`. Tercile
 tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, color.pal = "ypb")
 ```
 
-![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercileBPY.png)
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercile_bpyc.png)
 
 #### Reliability

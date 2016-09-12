@@ -365,3 +365,8 @@ tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, color.pal = "ypb")
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercile_bpyc.png)
 
 #### Reliability
+
+```r
+reliabilityCategories(obs = fwimean_obs_sub, prd = fwimean_hind_sub, nbins = 3, sigboot = 0.75)
+```
+![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rc.png)

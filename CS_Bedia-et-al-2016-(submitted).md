@@ -339,7 +339,8 @@ plotClimatology(upper.tercile,
 
 
 ### Tercile validation
-
+In order to gain a better insight into the areas of high skill (sec. 3.3 in the manuscript), next we will spatially subset the data with function `subsetGrid`, to extract a region that encompasses grid boxes over Greece, Bulgaria and
+Romania.
 
 ```r
 fwimean_hind_sub <- subsetGrid(fwimean_hind_detrend, latLim = c(40,46), lonLim = c(23,26))

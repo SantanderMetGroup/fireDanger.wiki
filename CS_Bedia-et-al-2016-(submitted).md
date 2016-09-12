@@ -161,10 +161,9 @@ In this example, the CFSv2 model mask is used to avoid sea surface when computin
 mask <- loadECOMS(dataset, var = "lm", latLim = latLim, lonLim = lonLim)
 ``` 
 
-The object `mask` is passed to the argument of the same name after interpolation, to ensure the spatial consistency:
+The object `mask` is passed to the argument of the same name:
 
 ```r
-mask <- interpGrid(mask, getGrid(multigrid_hind))
 hindcast <- fwiGrid(multigrid = multigrid_hind, mask = mask)
 ```
 

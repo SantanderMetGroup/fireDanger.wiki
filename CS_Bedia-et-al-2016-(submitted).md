@@ -336,8 +336,8 @@ plotClimatology(upper.tercile,
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/rocss_upper.png)
 
-
-### Tercile validation
+### Visualization
+#### Tercile validation
 In order to gain a better insight into the areas of high skill (sec. 3.3 in the manuscript), next we will spatially subset the data with function `subsetGrid`. The extracted region encompasses grid boxes over Greece, Bulgaria and
 Romania.
 
@@ -348,7 +348,6 @@ plotClimatology(climatology(fwimean_obs_sub), backdrop.theme = "countries", col.
 
 
 ```
-
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/Egeo.png)
 
@@ -362,3 +361,4 @@ tercileValidation(fwimean_hind_sub, obs = fwimean_obs_sub, color.pal = "ypb")
 
 ![Image](http://meteo.unican.es/work/fireDanger/wiki/figs/tercileBPY.png)
 
+#### Reliability

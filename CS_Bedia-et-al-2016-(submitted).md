@@ -262,27 +262,27 @@ fwimean_hind_raw <- aggregateGrid(hindcast, aggr.y = list(FUN = mean, na.rm = TR
 ```
 
 
-Other common FWI climatologies are fwi90 (percentile 90) and fwi30 (frequency of days above the FWI value 30):
+Other common FWI climatologies are FWI90 (percentile 90) and FOT30 (frequency of days above the FWI value 30):
 
-### fwi90
+### FWI90
 
 ```r
 fwi90_obs <- aggregateGrid(obs, aggr.y = list(FUN = quantile, probs = .9, na.rm = T))
 ```
 
-### fwi30
+### FOT30
 
 ```r
 fwi30_obs <- aggregateGrid(obs, aggr.y = list(FUN = function(x) sum(x > 30)/length(x)))
 ```
 
-In the following we will use only the fwimean climatology.
+In the following we will use only the `fwimean` climatology.
 
 ## Forecast verification
 
-To compute different scores that give a measure of the skill of the forecast we use function `veriApply`. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss"). In the manuscript, the bias-corrected and the raw FWI of the forecasts are validated (objects `fwimean_hind` and `fwimean_hind_raw` in this tutorial). For brevity, we will only consider the bias-corrected data in the following, this is, object `fwimean_hind`.
+We use function `veriApply` of package `easyVerification` to compute the different verification measures. In this example we will compute the ROC Skill Score (ROCSS) (verifun = "EnsRocss"). In the manuscript, the bias-corrected and the raw FWI of the forecasts are validated (objects `fwimean_hind` and `fwimean_hind_raw` in this tutorial). For brevity, we will only consider the bias-corrected data in the following, this is, object `fwimean_hind`.
 
-Before calculating the skill, we need to correct the trend in the data with function `detrendGrid`.
+Before calculating the skill, we correct the trend in the data with function `detrendGrid`.
 
 ```r
 fwimean_obs_detrend <- detrendGrid(fwimean_obs)
@@ -296,14 +296,12 @@ and above-normal).
 
 ```r
 skill <- veriApply("EnsRocss",
-                       fcst = fwimean_hind_detrend$Data,
-                       obs = fwimean_obs_detrend$Data,
-                       prob = 2/3,
-                       ensdim = 1,
-                       tdim = 2,
-                       parallel = FALSE,
-                       na.rm = T)
-
+                   fcst = fwimean_hind_detrend$Data,
+                   obs = fwimean_obs_detrend$Data,
+                   prob = 2/3,
+                   ensdim = 1,
+                   tdim = 2,
+                   na.rm = TRUE)
 
 upper.tercile <- easyVeri2grid(easyVeri.mat = skill$cat2,
                               obs.grid = fwimean_obs_detrend,

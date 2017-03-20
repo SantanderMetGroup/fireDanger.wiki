@@ -105,7 +105,7 @@ The same operation is repeated to get the multigrid of the observations, in this
 
 As `loadeR.ECOMS` performs dataset homogenization, there is no need to change the variable nomenclature. In the case of relative humidity, we directly request minimum relative humidity (`var = "hursmin"`). Similarly, the variables loaded will have exactly the same units as with the CFSv2 dataset, and thus the conversion from m/s to km/h is needed again:
 
-```{r}
+```r
 ## Define the target dataset
 dataset <- "WFDEI"
 
